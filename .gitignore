@@ -1,0 +1,49 @@
+# --- Secrets (never commit) ---
+local.properties
+.env
+.env.*
+!.env.example
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+secrets/
+credentials*
+service-account*.json
+
+# --- Build outputs ---
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.ap_
+*.dex
+release/
+
+# --- Local data ---
+*.log
+*.db
+*.sqlite
+*.hprof
+.superpowers/
+
+# --- IDE and OS ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Captures and drafts (published screenshots live in docs/screenshots) ---
+captures/
+scratch/
+
+# --- Local agent tooling (Impeccable skill copy, not part of the app) ---
+.claude/
+
+# Working notes and third-party reference images: local only
+docs/superpowers/
+docs/design/reference.png

@@ -1,0 +1,91 @@
+import java.util.Properties
+
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+}
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
+fun secret(prop: String, env: String): String? =
+    localProps.getProperty(prop)?.takeIf { it.isNotBlank() } ?: System.getenv(env)?.takeIf { it.isNotBlank() }
+
+android {
+    namespace = "com.dellanio.easyfileexplorer"
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
+
+    defaultConfig {
+        applicationId = "com.dellanio.easyfileexplorer"
+        minSdk = 30
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0.0"
+    }
+
+    // Signing comes from local.properties (efe.*) or EFE_* environment variables, never from this file.
+    signingConfigs {
+        create("personal") {
+            val sf = secret("efe.storeFile", "EFE_STORE_FILE")
+            if (sf != null) {
+                storeFile = file(sf)
+                storePassword = secret("efe.storePassword", "EFE_STORE_PASSWORD") ?: ""
+                keyAlias = secret("efe.keyAlias", "EFE_KEY_ALIAS") ?: ""
+                keyPassword = secret("efe.keyPassword", "EFE_KEY_PASSWORD") ?: ""
+                storeType = if (sf.endsWith(".p12")) "pkcs12" else "jks"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            val cfg = signingConfigs.getByName("personal")
+            if (cfg.storeFile != null) signingConfig = cfg
+        }
+    }
+
+    buildFeatures { compose = true; buildConfig = true }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    androidResources {
+        generateLocaleConfig = false
+    }
+
+    testOptions { unitTests.isReturnDefaultValues = true }
+}
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.foundation)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.icons.extended)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.work.runtime)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.video)
+    implementation(libs.telephoto.zoomable.coil3)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.coroutines.android)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+}

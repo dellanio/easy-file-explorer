@@ -1,0 +1,37 @@
+# Privacy
+
+Easy File Explorer works entirely on your phone.
+
+## What the app can access
+
+- **All files access (`MANAGE_EXTERNAL_STORAGE`)**: to list, open, copy, move, compress, delete and measure
+  files on internal storage, microSD cards and USB drives. Android 11+ keeps `Android/data` and
+  `Android/obb` closed to every file manager, including this one.
+- **Installed apps (`QUERY_ALL_PACKAGES`)**: to count apps for the cockpit and to tell whether an APK file
+  belongs to an app that is already installed (cleaner).
+- **Foreground service and notifications**: to keep a long copy, move or ZIP running with a progress
+  notification.
+
+## What the app does not do
+
+- It has **no INTERNET permission**, so it cannot send anything anywhere. The release pipeline rejects
+  any build that requests it.
+- No analytics, crash reporting, advertising, accounts or tracking.
+- No cloud backup of its data (`allowBackup=false`).
+
+## What it stores, and where
+
+All in the app's private storage, removed when you uninstall the app:
+
+- Settings (theme, view, trash retention), favorites and the names you give to volumes.
+- The last disk scan of each volume (folder sizes and the 50 largest files).
+- A thumbnail cache.
+
+Deleted files go to a `.EasyTrash` folder at the root of the same volume, with an `index.json` that records
+where each item came from. Items are purged after the retention period you choose (30 days by default) or
+when you empty the trash.
+
+## Sharing
+
+When you share or open a file in another app, the app grants that app a one-time read permission for that
+file through a non-exported `FileProvider`. Nothing else is exposed.

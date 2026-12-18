@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared files can live on any volume (internal, microSD, USB). The provider is not exported:
+     another app only reads a file this app explicitly granted for one open/share. -->
+<paths>
+    <root-path name="storage" path="storage" />
+</paths>
