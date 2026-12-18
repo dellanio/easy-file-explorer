@@ -1,7 +1,6 @@
 package com.dellanio.easyfileexplorer.ui.apps
 
 import android.content.Intent
-import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -50,11 +49,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -71,11 +72,12 @@ import kotlinx.coroutines.withContext
 fun AppsScreen(onClose: () -> Unit, vm: AppsViewModel = viewModel()) {
     val s by vm.state.collectAsState()
     val context = LocalContext.current
+    val res = LocalResources.current
     var splitWarn by remember { mutableStateOf<AppInfo?>(null) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.refresh() }
 
     fun save(app: AppInfo) = vm.saveApk(app) { f ->
-        Toast.makeText(context, if (f != null) context.getString(R.string.apps_saved, f.name) else context.getString(R.string.apps_save_failed), Toast.LENGTH_LONG).show()
+        Toast.makeText(context, if (f != null) res.getString(R.string.apps_saved, f.name) else res.getString(R.string.apps_save_failed), Toast.LENGTH_LONG).show()
     }
 
     LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -106,8 +108,8 @@ fun AppsScreen(onClose: () -> Unit, vm: AppsViewModel = viewModel()) {
         }
         items(s.shown, key = { it.packageName }) { app ->
             AppRow(app, vm,
-                onInfo = { runCatching { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))) } },
-                onUninstall = { runCatching { context.startActivity(Intent(Intent.ACTION_DELETE, Uri.parse("package:${app.packageName}"))) } },
+                onInfo = { runCatching { context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${app.packageName}".toUri())) } },
+                onUninstall = { runCatching { context.startActivity(Intent(Intent.ACTION_DELETE, "package:${app.packageName}".toUri())) } },
                 onSave = { if (app.splitCount > 0) splitWarn = app else save(app) },
             )
         }

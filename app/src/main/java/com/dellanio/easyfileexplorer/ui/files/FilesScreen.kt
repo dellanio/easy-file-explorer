@@ -1,5 +1,6 @@
 package com.dellanio.easyfileexplorer.ui.files
 
+import com.dellanio.easyfileexplorer.ui.viewer.ViewerKind
 import com.dellanio.easyfileexplorer.ui.components.rememberHumanPath
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -93,7 +94,7 @@ private sealed interface DialogState {
 }
 
 @Composable
-fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((FileItem, com.dellanio.easyfileexplorer.data.fs.SortOrder) -> Unit)? = null, vm: FilesViewModel = viewModel()) {
+fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((FileItem, com.dellanio.easyfileexplorer.data.fs.SortOrder) -> Unit)? = null, onOpenViewer: ((String) -> Unit)? = null, vm: FilesViewModel = viewModel()) {
     val ui by vm.ui.collectAsState()
     val volumes by vm.volumes.collectAsState()
     val settings by vm.settings.collectAsState(initial = Settings())
@@ -129,7 +130,7 @@ fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((
     val items = (ui.result as? ListResult.Ok)?.items.orEmpty()
     val selecting = ui.selection.isNotEmpty()
     val noApp = stringResource(R.string.no_app)
-    val openWith = stringResource(R.string.action_more)
+    val openWith = stringResource(R.string.action_open_with)
     val shareTitle = stringResource(R.string.action_share)
     fun openItem(item: FileItem, list: List<FileItem>) {
         when {
@@ -137,6 +138,7 @@ fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((
             item.isDir -> vm.open(File(item.path))
             item.category == Category.IMAGE && onOpenImage != null -> onOpenImage(item, ui.sort)
             item.category == Category.ARCHIVE && item.name.endsWith(".zip", true) -> dialog = DialogState.ConfirmExtract(File(item.path))
+            onOpenViewer != null && ViewerKind.of(item.name).let { it == ViewerKind.MEDIA || it == ViewerKind.PDF || it == ViewerKind.TEXT } -> onOpenViewer(item.path)
             else -> if (!FileIntents.open(context, File(item.path), openWith)) scope.launch { snack.showSnackbar(noApp) }
         }
     }
@@ -196,6 +198,10 @@ fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((
                     onDelete = vm::trashSelection,
                     more = buildList {
                         add(MenuAction(stringResource(R.string.action_select_all), vm::selectAll))
+                        if (single != null && !single.isDir) add(MenuAction(openWith) {
+                            vm.clearSelection()
+                            if (!FileIntents.open(context, File(single.path), openWith)) scope.launch { snack.showSnackbar(noApp) }
+                        })
                         if (single != null) add(MenuAction(stringResource(R.string.action_rename)) { dialog = DialogState.Rename(single) })
                         add(MenuAction(stringResource(R.string.action_zip), vm::zipSelection))
                         if (single != null && single.name.endsWith(".zip", true)) add(MenuAction(stringResource(R.string.action_extract)) { vm.extract(File(single.path)) })

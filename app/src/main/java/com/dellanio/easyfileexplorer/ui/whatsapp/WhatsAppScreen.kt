@@ -45,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -135,6 +136,7 @@ fun WhatsAppReviewScreen(type: WaType, onClose: () -> Unit, vm: WhatsAppViewMode
     val s by vm.state.collectAsState()
     val picked by vm.picked.collectAsState()
     val context = LocalContext.current
+    val res = LocalResources.current
     LaunchedEffect(type) { vm.clearPicked() }
     val list = remember(s, type) { vm.filesOf(type) }
     val pickedSize = list.filter { it.path in picked }.sumOf { it.size }
@@ -175,7 +177,7 @@ fun WhatsAppReviewScreen(type: WaType, onClose: () -> Unit, vm: WhatsAppViewMode
                 Text(stringResource(R.string.review_selected, formatSize(pickedSize)), style = MaterialTheme.typography.titleSmall)
                 Button(
                     onClick = {
-                        vm.trash(type) { n -> Toast.makeText(context, context.resources.getQuantityString(R.plurals.wa_trashed, n, n), Toast.LENGTH_SHORT).show() }
+                        vm.trash(type) { n -> Toast.makeText(context, res.getQuantityString(R.plurals.wa_trashed, n, n), Toast.LENGTH_SHORT).show() }
                     },
                     enabled = picked.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 ) { Text(stringResource(R.string.review_move_trash)) }

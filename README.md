@@ -45,11 +45,16 @@ full each storage is and how much I can free, and one or two taps from there to 
   with endless scrolling; tap to open. Filter by Internal or External.
 - **Search:** where downloads usually land (browsers, WhatsApp, Telegram, Bluetooth, screenshots and
   more) with file counts, the files added most recently, and a search box that finds any file on the
-  disk by name as you type.
+  disk by name as you type, narrowed by type, size and date chips (which also work with nothing typed).
+- **Viewers:** video and audio (Media3), PDF pages with zoom, and text files up to 1 MB open inside the
+  app; "Open with" hands any file to another app.
+- **App manager:** installed apps, largest first, with app, data and cache sizes, app info, uninstall and
+  "Save APK".
 - **Disk usage:** a background scan ranks folders by size with drill-down and the 50 largest files.
   Results are cached; a scan older than 24 hours is refreshed automatically.
 - **Cleaner:** large files (100 MB or more), duplicates (oldest copy kept), APKs of apps already installed,
-  downloads older than 90 days, empty folders, thumbnail caches and leftover temporary files.
+  downloads older than 90 days, empty folders, thumbnail caches and leftover temporary files, plus
+  WhatsApp media by type (photos, videos, voice messages, stickers and more) with an age filter.
 - **Trash:** deleting moves items to a `.EasyTrash` folder on the same volume (instant, even for huge
   files), with restore, undo and automatic purge after 7, 30 or 90 days.
 - **Languages:** English, Português (Brasil), Español, Français, 简体中文, with Android's per-app language.
@@ -86,6 +91,8 @@ The APK is signed with my personal key. Its certificate SHA-256 is
 - **`Android/data` and `Android/obb` are closed.** Since Android 11 no file manager can open them; the
   app shows them as protected and the disk scan reports how many folders it could not read.
 - **App caches cannot be cleared by another app.** The "App caches" card opens Android's storage settings.
+- **App sizes need Usage access.** Android shares them only after you allow it in Settings; without it the
+  app manager lists apps without sizes. "Save APK" saves only the main APK of split apps.
 - **Numbers are measured, not guessed.** Volume totals come from the same API as Settings › Storage.
   Category sizes come from MediaStore, so files Android has not indexed count as "Apps and system".
   Sizes use decimal units (1 GB = 1,000,000,000 bytes), like Android.

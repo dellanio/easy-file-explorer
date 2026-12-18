@@ -296,4 +296,7 @@
         <item quantity="many">%d apps</item>
         <item quantity="other">%d apps</item>
     </plurals>
+    <string name="action_open_with">Abrir con</string>
+    <string name="viewer_pdf_page">Página %1$d de %2$d</string>
+    <string name="viewer_text_cut">Solo se muestra el primer 1 MB. Usa Abrir con para ver el resto.</string>
 </resources>

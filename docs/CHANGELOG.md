@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.1.0
+
+- WhatsApp cleanup by type: photos, videos, audio, voice messages, documents, stickers and GIFs from
+  WhatsApp and WhatsApp Business, with size and count, an age filter (3 months, 6 months, 1 year) and a
+  review where nothing starts selected. Backups, databases and statuses are never listed. Opens from Clean
+  and from the WhatsApp place in Search.
+- Search filters: type, size and date chips, which also work with nothing typed (for example, videos over
+  100 MB from the last year).
+- App manager: tap Apps on the cockpit to see installed apps, largest first, with app, data and cache sizes
+  (after granting Usage access), app info, uninstall and "Save APK".
+- Built-in viewers: video and audio player (Media3), PDF pages with zoom, and text files up to 1 MB. Files,
+  Search and Live open them in the app; "Open with" is in the selection menu.
+
 ## v1.0.2
 
 - `Android/data` and `Android/obb` show as locked by Android instead of as empty folders.

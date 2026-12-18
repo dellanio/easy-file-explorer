@@ -1,5 +1,10 @@
 package com.dellanio.easyfileexplorer.ui
 
+import com.dellanio.easyfileexplorer.ui.viewer.ViewerKind
+import com.dellanio.easyfileexplorer.ui.viewer.PdfViewerScreen
+import com.dellanio.easyfileexplorer.ui.viewer.TextViewerScreen
+import com.dellanio.easyfileexplorer.ui.viewer.MediaViewerScreen
+import java.io.File
 import com.dellanio.easyfileexplorer.ui.apps.AppsScreen
 import com.dellanio.easyfileexplorer.data.clean.WaType
 import com.dellanio.easyfileexplorer.ui.whatsapp.WhatsAppReviewScreen
@@ -98,6 +103,14 @@ fun AppNav(nav: NavHostController = rememberNavController()) {
                 )
             }
             composable("apps") { AppsScreen(onClose = { nav.popBackStack() }) }
+            composable("open?path={path}", arguments = listOf(navArgument("path") { type = NavType.StringType })) { entry ->
+                val path = entry.arguments!!.getString("path")!!
+                when (ViewerKind.of(File(path).name)) {
+                    ViewerKind.PDF -> PdfViewerScreen(path, onClose = { nav.popBackStack() })
+                    ViewerKind.TEXT -> TextViewerScreen(path, onClose = { nav.popBackStack() })
+                    else -> MediaViewerScreen(path, onClose = { nav.popBackStack() })
+                }
+            }
             composable(
                 "usage?volume={volume}&path={path}",
                 arguments = listOf(
@@ -127,11 +140,22 @@ fun AppNav(nav: NavHostController = rememberNavController()) {
             }
             composable(TopDestination.SETTINGS.route) { SettingsScreen() }
             composable(TopDestination.FIND.route) {
-                FindScreen(onOpenFolder = { path -> nav.navigateTop("files?path=${Uri.encode(path)}") }, onOpenWhatsApp = { nav.navigate("whatsapp") })
+                FindScreen(
+                    onOpenFolder = { path -> nav.navigateTop("files?path=${Uri.encode(path)}") },
+                    onOpenWhatsApp = { nav.navigate("whatsapp") },
+                    onOpenFile = { path ->
+                        when (ViewerKind.of(File(path).name)) {
+                            ViewerKind.IMAGE -> { nav.navigate("viewer?path=${Uri.encode(path)}&sort=${SortKey.DATE.name}&asc=false"); true }
+                            null -> false
+                            else -> { nav.navigate("open?path=${Uri.encode(path)}"); true }
+                        }
+                    },
+                )
             }
             composable("live") {
                 LiveScreen(
                     onOpenImage = { path -> nav.navigate("viewer?path=${Uri.encode(path)}&sort=${SortKey.DATE.name}&asc=false") },
+                    onOpenVideo = { path -> nav.navigate("open?path=${Uri.encode(path)}") },
                     onClose = { nav.popBackStack() },
                 )
             }
@@ -139,7 +163,7 @@ fun AppNav(nav: NavHostController = rememberNavController()) {
                 "files?path={path}",
                 arguments = listOf(navArgument("path") { type = NavType.StringType; nullable = true; defaultValue = null }),
             ) { entry ->
-                FilesScreen(entry.arguments?.getString("path"), onOpenLive = { nav.navigate("live") }, onOpenImage = { item, sort ->
+                FilesScreen(entry.arguments?.getString("path"), onOpenLive = { nav.navigate("live") }, onOpenViewer = { path -> nav.navigate("open?path=${Uri.encode(path)}") }, onOpenImage = { item, sort ->
                     nav.navigate("viewer?path=${Uri.encode(item.path)}&sort=${sort.key.name}&asc=${sort.ascending}")
                 })
             }

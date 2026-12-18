@@ -66,7 +66,7 @@ private val Backdrop = Color(0xFF0B0B0C)
  * toward the screen's edges like a watch's app grid. Tap a photo to open the viewer, a video to play it.
  */
 @Composable
-fun LiveScreen(onOpenImage: (String) -> Unit, onClose: () -> Unit, vm: LiveViewModel = viewModel()) {
+fun LiveScreen(onOpenImage: (String) -> Unit, onOpenVideo: (String) -> Unit, onClose: () -> Unit, vm: LiveViewModel = viewModel()) {
     val items by vm.items.collectAsState()
     val filter by vm.filter.collectAsState()
     val loaded by vm.loaded.collectAsState()
@@ -105,7 +105,7 @@ fun LiveScreen(onOpenImage: (String) -> Unit, onClose: () -> Unit, vm: LiveViewM
                                     scaleX = s; scaleY = s; alpha = (0.25f + s).coerceAtMost(1f)
                                 },
                                 onClick = {
-                                    if (e.isVideo) FileIntents.open(context, File(e.path), openWith) else onOpenImage(e.path)
+                                    if (e.isVideo) onOpenVideo(e.path) else onOpenImage(e.path)
                                 },
                             )
                         }

@@ -101,7 +101,7 @@ private fun PlaceKind.icon(): ImageVector = when (this) {
 }
 
 @Composable
-fun FindScreen(onOpenFolder: (String) -> Unit, onOpenWhatsApp: () -> Unit, vm: FindViewModel = viewModel()) {
+fun FindScreen(onOpenFolder: (String) -> Unit, onOpenWhatsApp: () -> Unit, onOpenFile: (String) -> Boolean, vm: FindViewModel = viewModel()) {
     val places by vm.places.collectAsState()
     val recent by vm.recent.collectAsState()
     val query by vm.query.collectAsState()
@@ -137,7 +137,7 @@ fun FindScreen(onOpenFolder: (String) -> Unit, onOpenWhatsApp: () -> Unit, vm: F
                     style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp),
                 )
             }
-            items(found, key = { "r" + it.path }) { f -> FoundRow(f, onClick = { onOpenFolder(File(f.path).parent ?: f.path) }) }
+            items(found, key = { "r" + it.path }) { f -> FoundRow(f, onClick = { if (!onOpenFile(f.path)) onOpenFolder(File(f.path).parent ?: f.path) }) }
             return@LazyColumn
         }
 
@@ -148,7 +148,7 @@ fun FindScreen(onOpenFolder: (String) -> Unit, onOpenWhatsApp: () -> Unit, vm: F
 
         if (recent.isNotEmpty()) {
             item { Text(stringResource(R.string.find_recent), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp)) }
-            items(recent, key = { "n" + it.path }) { f -> FoundRow(f, onClick = { onOpenFolder(File(f.path).parent ?: f.path) }) }
+            items(recent, key = { "n" + it.path }) { f -> FoundRow(f, onClick = { if (!onOpenFile(f.path)) onOpenFolder(File(f.path).parent ?: f.path) }) }
         }
     }
 }

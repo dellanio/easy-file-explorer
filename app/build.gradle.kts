@@ -23,8 +23,8 @@ android {
         applicationId = "com.dellanio.easyfileexplorer"
         minSdk = 30
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.1.0"
     }
 
     // Signing comes from local.properties (efe.*) or EFE_* environment variables, never from this file.
@@ -83,6 +83,12 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
     implementation(libs.telephoto.zoomable.coil3)
+    implementation(libs.media3.exoplayer)
+    implementation(libs.media3.ui)
+    constraints {
+        // Media3 pulls in Guava 33.3.1, which has GHSA-xxph-c9ww-hj94; 33.7.2 is the fixed release.
+        implementation(libs.guava) { because("GHSA-xxph-c9ww-hj94 is fixed in 33.7.2-android") }
+    }
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
 
