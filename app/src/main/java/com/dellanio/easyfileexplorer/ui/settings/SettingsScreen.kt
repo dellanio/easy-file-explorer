@@ -141,7 +141,16 @@ fun SettingsScreen() {
                 Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.height(4.dp))
                 Text(stringResource(R.string.about_privacy), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.height(4.dp))
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable {
+                        // Opens the policy in the browser; the app itself has no internet permission.
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) }
+                    },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(stringResource(R.string.about_privacy_policy), style = MaterialTheme.typography.bodyLarge, color = EasyTheme.colors.accentText, modifier = Modifier.weight(1f))
+                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, tint = EasyTheme.colors.accentText)
+                }
                 Text(stringResource(R.string.about_license), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -168,3 +177,5 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
         ))
     }
 }
+
+private const val PRIVACY_URL = "https://github.com/dellanio/easy-file-explorer/blob/main/docs/PRIVACY.md"

@@ -288,4 +288,5 @@
     <string name="apps_loading">正在加载应用…</string>
     <string name="find_results_capped">仅显示前 %1$d 个。输入更多内容或添加筛选条件来缩小范围。</string>
     <string name="wa_moving">正在移动第 %1$d 个，共 %2$d 个…</string>
+    <string name="about_privacy_policy">隐私政策</string>
 </resources>
