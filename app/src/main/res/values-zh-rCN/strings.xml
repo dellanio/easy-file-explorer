@@ -235,4 +235,16 @@
     <string name="trash_restore_failed">无法恢复。原位置可能已满、已移除或不可写入。</string>
     <string name="extract_confirm_title">解压 %s？</string>
     <string name="extract_confirm_body">文件将解压到此文件夹。</string>
+    <string name="filter_type">类型</string>
+    <string name="filter_size">大小</string>
+    <string name="filter_date">日期</string>
+    <string name="filter_any">不限</string>
+    <string name="filter_over_10mb">大于 10 MB</string>
+    <string name="filter_over_100mb">大于 100 MB</string>
+    <string name="filter_over_1gb">大于 1 GB</string>
+    <string name="filter_day">最近 24 小时</string>
+    <string name="filter_week">最近 7 天</string>
+    <string name="filter_month">最近 30 天</string>
+    <string name="filter_year">最近一年</string>
+    <string name="filter_clear">清除筛选</string>
 </resources>

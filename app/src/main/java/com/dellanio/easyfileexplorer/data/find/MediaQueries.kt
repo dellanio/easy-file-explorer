@@ -4,6 +4,7 @@ import android.content.ContentResolver
 import android.content.Context
 import android.os.Bundle
 import android.provider.MediaStore
+import com.dellanio.easyfileexplorer.util.categoryOf
 import java.io.File
 
 enum class VolumeFilter { ALL, INTERNAL, EXTERNAL }
@@ -60,7 +61,7 @@ object MediaQueries {
 
     /** Every file name MediaStore knows, for the search box. Folders are left out. */
     fun nameIndex(context: Context, max: Int = 500_000): NameIndex {
-        val proj = arrayOf(MediaStore.MediaColumns.DATA, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DATE_MODIFIED)
+        val proj = arrayOf(MediaStore.MediaColumns.DATA, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DATE_MODIFIED, MediaStore.MediaColumns.MIME_TYPE)
         val sel = "${MediaStore.MediaColumns.MIME_TYPE} IS NOT NULL AND ${notTrash()}"
         val out = ArrayList<IndexedFile>()
         runCatching {
@@ -68,7 +69,7 @@ object MediaQueries {
                 while (c.moveToNext() && out.size < max) {
                     val path = c.getString(0) ?: continue
                     val name = c.getString(1) ?: File(path).name
-                    out += IndexedFile(path, name, c.getLong(2), c.getLong(3) * 1000)
+                    out += IndexedFile(path, name, c.getLong(2), c.getLong(3) * 1000, categoryOf(name, c.getString(4)))
                 }
             }
         }

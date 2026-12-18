@@ -245,4 +245,16 @@
     <string name="trash_restore_failed">Restauration impossible. L’emplacement d’origine est peut-être plein, retiré ou protégé en écriture.</string>
     <string name="extract_confirm_title">Extraire %s ?</string>
     <string name="extract_confirm_body">Ses fichiers iront dans ce dossier.</string>
+    <string name="filter_type">Type</string>
+    <string name="filter_size">Taille</string>
+    <string name="filter_date">Date</string>
+    <string name="filter_any">Tous</string>
+    <string name="filter_over_10mb">Plus de 10 Mo</string>
+    <string name="filter_over_100mb">Plus de 100 Mo</string>
+    <string name="filter_over_1gb">Plus de 1 Go</string>
+    <string name="filter_day">Dernières 24 heures</string>
+    <string name="filter_week">7 derniers jours</string>
+    <string name="filter_month">30 derniers jours</string>
+    <string name="filter_year">Dernière année</string>
+    <string name="filter_clear">Effacer les filtres</string>
 </resources>

@@ -9,6 +9,7 @@ import com.dellanio.easyfileexplorer.data.find.IndexedFile
 import com.dellanio.easyfileexplorer.data.find.MediaQueries
 import com.dellanio.easyfileexplorer.data.find.NameIndex
 import com.dellanio.easyfileexplorer.data.find.PlaceInfo
+import com.dellanio.easyfileexplorer.data.find.SearchFilter
 import com.dellanio.easyfileexplorer.data.find.uncounted
 import com.dellanio.easyfileexplorer.data.find.withCounted
 import kotlinx.coroutines.Deferred
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -40,6 +42,9 @@ class FindViewModel(app: Application) : AndroidViewModel(app) {
     /** null while nothing is typed. */
     val results: StateFlow<List<IndexedFile>?> = _results.asStateFlow()
     private val _searching = MutableStateFlow(false)
+    private val _filter = MutableStateFlow(SearchFilter())
+    val filter: StateFlow<SearchFilter> = _filter.asStateFlow()
+    fun setFilter(f: SearchFilter) { _filter.value = f }
     val searching: StateFlow<Boolean> = _searching.asStateFlow()
 
     /** Loaded once in the background as soon as the tab opens, so typing finds things at once. */
@@ -50,16 +55,17 @@ class FindViewModel(app: Application) : AndroidViewModel(app) {
             easy.volumes.volumes.filter { it.isNotEmpty() }.distinctUntilChanged().collectLatest { refresh() }
         }
         viewModelScope.launch {
-            _query.debounce(250).distinctUntilChanged().collectLatest { q ->
-                if (q.isBlank()) { _results.value = null; return@collectLatest }
+            combine(_query.debounce(250), _filter) { q, f -> q to f }.distinctUntilChanged().collectLatest { (q, f) ->
+                if (q.isBlank() && !f.isActive) { _results.value = null; return@collectLatest }
                 _searching.value = true
-                _results.value = withContext(Dispatchers.Default) { index.await().find(q) }
+                _results.value = withContext(Dispatchers.Default) { index.await().find(q, f, System.currentTimeMillis()) }
                 _searching.value = false
             }
         }
     }
 
     fun setQuery(q: String) { _query.value = q }
+
 
     fun refresh() = viewModelScope.launch {
         val vols = easy.volumes.volumes.value

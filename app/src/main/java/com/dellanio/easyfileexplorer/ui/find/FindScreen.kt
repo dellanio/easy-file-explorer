@@ -1,5 +1,21 @@
 package com.dellanio.easyfileexplorer.ui.find
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.rounded.ArrowDropDown
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.FilterChip
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.dellanio.easyfileexplorer.data.find.AgeFilter
+import com.dellanio.easyfileexplorer.data.find.SearchFilter
+import com.dellanio.easyfileexplorer.data.find.SizeFilter
+import com.dellanio.easyfileexplorer.data.fs.Category
 import com.dellanio.easyfileexplorer.ui.components.rememberHumanPath
 import android.text.format.DateUtils
 import androidx.compose.foundation.clickable
@@ -91,6 +107,7 @@ fun FindScreen(onOpenFolder: (String) -> Unit, vm: FindViewModel = viewModel()) 
     val query by vm.query.collectAsState()
     val results by vm.results.collectAsState()
     val searching by vm.searching.collectAsState()
+    val filter by vm.filter.collectAsState()
 
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Text(stringResource(R.string.nav_find), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(bottom = 4.dp)) }
@@ -108,6 +125,7 @@ fun FindScreen(onOpenFolder: (String) -> Unit, vm: FindViewModel = viewModel()) 
                     unfocusedBorderColor = MaterialTheme.colorScheme.surface,
                 ),
             )
+            FilterChips(filter, vm::setFilter)
             if (searching) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp), color = MaterialTheme.colorScheme.tertiary)
         }
 
@@ -172,3 +190,42 @@ private fun FoundRow(f: IndexedFile, onClick: () -> Unit) {
         }
     }
 }
+
+private val FILTER_TYPES = listOf(
+    Category.IMAGE to R.string.cat_image, Category.VIDEO to R.string.cat_video, Category.AUDIO to R.string.cat_audio,
+    Category.DOCUMENT to R.string.cat_document, Category.APK to R.string.cat_apk, Category.ARCHIVE to R.string.cat_archive,
+)
+private val FILTER_SIZES = listOf(SizeFilter.OVER_10MB to R.string.filter_over_10mb, SizeFilter.OVER_100MB to R.string.filter_over_100mb, SizeFilter.OVER_1GB to R.string.filter_over_1gb)
+private val FILTER_AGES = listOf(AgeFilter.DAY to R.string.filter_day, AgeFilter.WEEK to R.string.filter_week, AgeFilter.MONTH to R.string.filter_month, AgeFilter.YEAR to R.string.filter_year)
+
+/** Type, size and age filters as chips that each open a short menu; a selected chip shows its value. */
+@Composable
+private fun FilterChips(filter: SearchFilter, onChange: (SearchFilter) -> Unit) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MenuChip(stringResource(R.string.filter_type), FILTER_TYPES, filter.category) { onChange(filter.copy(category = it)) }
+        MenuChip(stringResource(R.string.filter_size), FILTER_SIZES, filter.size.takeIf { it != SizeFilter.ANY }) { onChange(filter.copy(size = it ?: SizeFilter.ANY)) }
+        MenuChip(stringResource(R.string.filter_date), FILTER_AGES, filter.age.takeIf { it != AgeFilter.ANY }) { onChange(filter.copy(age = it ?: AgeFilter.ANY)) }
+        if (filter.isActive) AssistChip(onClick = { onChange(SearchFilter()) }, label = { Text(stringResource(R.string.filter_clear)) },
+            leadingIcon = { Icon(Icons.Rounded.Close, null, Modifier.size(18.dp)) })
+    }
+}
+
+@Composable
+private fun <T> MenuChip(title: String, options: List<Pair<T, Int>>, selected: T?, onPick: (T?) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        FilterChip(
+            selected = selected != null, onClick = { open = true },
+            label = { Text(options.firstOrNull { it.first == selected }?.let { stringResource(it.second) } ?: title) },
+            trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null, Modifier.size(18.dp)) },
+        )
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            DropdownMenuItem(text = { Text(stringResource(R.string.filter_any)) }, onClick = { onPick(null); open = false })
+            options.forEach { (value, label) ->
+                DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = { onPick(value); open = false },
+                    trailingIcon = { if (value == selected) Icon(Icons.Rounded.Check, null) })
+            }
+        }
+    }
+}
+

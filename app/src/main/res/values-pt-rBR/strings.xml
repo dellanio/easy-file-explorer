@@ -245,4 +245,16 @@
     <string name="trash_restore_failed">Não foi possível restaurar. O local de origem pode estar cheio, removido ou sem permissão de gravação.</string>
     <string name="extract_confirm_title">Extrair %s?</string>
     <string name="extract_confirm_body">Os arquivos vão para esta pasta.</string>
+    <string name="filter_type">Tipo</string>
+    <string name="filter_size">Tamanho</string>
+    <string name="filter_date">Data</string>
+    <string name="filter_any">Qualquer</string>
+    <string name="filter_over_10mb">Mais de 10 MB</string>
+    <string name="filter_over_100mb">Mais de 100 MB</string>
+    <string name="filter_over_1gb">Mais de 1 GB</string>
+    <string name="filter_day">Últimas 24 horas</string>
+    <string name="filter_week">Últimos 7 dias</string>
+    <string name="filter_month">Últimos 30 dias</string>
+    <string name="filter_year">Último ano</string>
+    <string name="filter_clear">Limpar filtros</string>
 </resources>

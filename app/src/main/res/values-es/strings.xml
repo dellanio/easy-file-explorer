@@ -245,4 +245,16 @@
     <string name="trash_restore_failed">No se pudo restaurar. La ubicación original puede estar llena, extraída o sin permiso de escritura.</string>
     <string name="extract_confirm_title">¿Extraer %s?</string>
     <string name="extract_confirm_body">Sus archivos irán a esta carpeta.</string>
+    <string name="filter_type">Tipo</string>
+    <string name="filter_size">Tamaño</string>
+    <string name="filter_date">Fecha</string>
+    <string name="filter_any">Cualquiera</string>
+    <string name="filter_over_10mb">Más de 10 MB</string>
+    <string name="filter_over_100mb">Más de 100 MB</string>
+    <string name="filter_over_1gb">Más de 1 GB</string>
+    <string name="filter_day">Últimas 24 horas</string>
+    <string name="filter_week">Últimos 7 días</string>
+    <string name="filter_month">Últimos 30 días</string>
+    <string name="filter_year">Último año</string>
+    <string name="filter_clear">Quitar filtros</string>
 </resources>
