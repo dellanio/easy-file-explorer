@@ -7,12 +7,16 @@ class FileLister {
     fun list(dir: File, sort: SortOrder, showHidden: Boolean): ListResult {
         if (!dir.exists()) return ListResult.Missing
         val children = dir.listFiles() ?: return ListResult.Locked
+        // Android 11+ hides other apps' Android/data and Android/obb: they list as empty, not as denied.
+        if (children.isEmpty() && isAppPrivate(dir)) return ListResult.Locked
         val items = children.asSequence()
             .filter { showHidden || !it.name.startsWith(".") }
             .map { toItem(it) }
             .toList()
         return ListResult.Ok(sorted(items, sort))
     }
+
+    private fun isAppPrivate(dir: File) = (dir.name == "data" || dir.name == "obb") && dir.parentFile?.name == "Android"
 
     fun toItem(f: File): FileItem {
         val isDir = f.isDirectory

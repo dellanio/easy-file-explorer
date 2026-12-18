@@ -1,6 +1,6 @@
 # Privacy
 
-Easy File Explorer works entirely on your phone.
+EasyFileExplorer works entirely on your phone.
 
 ## What the app can access
 
@@ -9,8 +9,16 @@ Easy File Explorer works entirely on your phone.
   `Android/obb` closed to every file manager, including this one.
 - **Installed apps (`QUERY_ALL_PACKAGES`)**: to count apps for the cockpit and to tell whether an APK file
   belongs to an app that is already installed (cleaner).
-- **Foreground service and notifications**: to keep a long copy, move or ZIP running with a progress
-  notification.
+- **Foreground service and notifications (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`,
+  `POST_NOTIFICATIONS`)**: to keep a long copy, move or ZIP running with a progress notification. If you
+  refuse notifications, operations still run; you just do not see their progress outside the app.
+- **Android's media index (MediaStore)**: Live mode, "Recently added" and the search box read the index
+  Android keeps of the files on shared storage (names, sizes, dates, photo and video thumbnails). It is read
+  on the phone only and never copied elsewhere.
+- **Background work (`WAKE_LOCK`, `RECEIVE_BOOT_COMPLETED`, `ACCESS_NETWORK_STATE`)**: added by Android's
+  WorkManager library, which runs the background disk scan. The app makes no network requests:
+  `ACCESS_NETWORK_STATE` only lets WorkManager read whether a network exists, and without the INTERNET
+  permission nothing can be sent.
 
 ## What the app does not do
 
@@ -25,6 +33,7 @@ All in the app's private storage, removed when you uninstall the app:
 
 - Settings (theme, view, trash retention), favorites and the names you give to volumes.
 - The last disk scan of each volume (folder sizes and the 50 largest files).
+- The last cleaner analysis (paths and sizes of its suggestions), reused for up to 24 hours.
 - A thumbnail cache.
 
 Deleted files go to a `.EasyTrash` folder at the root of the same volume, with an `index.json` that records

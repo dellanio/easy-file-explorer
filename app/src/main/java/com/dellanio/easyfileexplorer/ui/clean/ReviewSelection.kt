@@ -16,11 +16,11 @@ class ReviewSelection {
     val picked: StateFlow<Set<String>> = _picked.asStateFlow()
     private var current: CleanGroup? = null
 
-    /** Default: everything but the kept copy of duplicates; large files start unselected. */
+    /** Default: everything but the kept copy of duplicates; large files and old downloads start unselected. */
     fun start(group: CleanGroup, list: List<Candidate>) {
         if (group == current) return
         current = group
-        _picked.value = if (group == CleanGroup.LARGE_FILES) emptySet() else list.filterNot { it.keep }.map { it.path }.toSet()
+        _picked.value = if (group == CleanGroup.LARGE_FILES || group == CleanGroup.OLD_DOWNLOADS) emptySet() else list.filterNot { it.keep }.map { it.path }.toSet()
     }
 
     fun toggle(path: String) { _picked.value = _picked.value.let { if (path in it) it - path else it + path } }

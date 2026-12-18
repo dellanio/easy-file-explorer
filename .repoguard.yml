@@ -1,0 +1,6 @@
+waivers:
+- id: licenses
+  scope: repository
+  reason: 'repo-guard reads dependency licenses only from npm and composer lockfiles, so Gradle (Maven) dependencies are never verified here. The runtime dependencies (AndroidX, Kotlin, kotlinx, Coil, Telephoto) were checked by hand: Apache-2.0; see THIRD_PARTY_NOTICES.md. Re-check before renewing.'
+  author: Dellanio
+  expires_on: 2027-03-17

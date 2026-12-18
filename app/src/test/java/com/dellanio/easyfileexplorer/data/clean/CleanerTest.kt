@@ -26,7 +26,7 @@ class CleanerTest {
     @Test fun groupsAreFound() {
         file("Download/old.pdf", modified = now - 100 * day)
         file("Download/fresh.pdf")
-        file("a.tmp")
+        file("a.tmp", modified = now - day) // a day untouched: no longer being written
         file("DCIM/.thumbnails/t1.jpg", 2000)
         File(tmp.root, "hollow/in").mkdirs()
         file("Download/old.apk", 2000)
@@ -46,7 +46,7 @@ class CleanerTest {
     }
 
     @Test fun estimateSumsSelectableCandidatesOnce() {
-        file("a.tmp", 100); file("Download/b.part", 50, modified = now - 100 * day)
+        file("a.tmp", 100, modified = now - day); file("Download/b.part", 50, modified = now - 100 * day)
         val c = cleaner().also { it.analyze() }
         // b.part is both temp and old download: counted once.
         assertEquals(150L, c.estimate())
@@ -59,7 +59,7 @@ class CleanerTest {
     }
 
     @Test fun removeMovesToTrashByDefault() {
-        val f = file("a.tmp", 100)
+        val f = file("a.tmp", 100, modified = now - day)
         val c = cleaner().also { it.analyze() }
         c.remove(c.candidates(CleanGroup.TEMP_FILES), permanent = false)
         assertFalse(f.exists())
@@ -68,7 +68,7 @@ class CleanerTest {
     }
 
     @Test fun removePermanentlyDeletes() {
-        val f = file("a.tmp", 100)
+        val f = file("a.tmp", 100, modified = now - day)
         val c = cleaner().also { it.analyze() }
         c.remove(c.candidates(CleanGroup.TEMP_FILES), permanent = true)
         assertFalse(f.exists())

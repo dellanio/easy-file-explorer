@@ -42,7 +42,7 @@ class Cleaner(
                     val size = c.length(); val mod = c.lastModified()
                     fun add(g: CleanGroup, reason: String? = null) { out.getValue(g) += Candidate(c.path, size, g, reason, modified = mod) }
                     if (CleanerRules.isLarge(size)) add(CleanGroup.LARGE_FILES)
-                    if (CleanerRules.isTemp(c.name)) add(CleanGroup.TEMP_FILES)
+                    if (CleanerRules.isStaleTemp(c.name, mod, now)) add(CleanGroup.TEMP_FILES)
                     if (CleanerRules.isOldDownload(c.path, root.path, mod, now)) add(CleanGroup.OLD_DOWNLOADS)
                     if (c.name.endsWith(".apk", ignoreCase = true)) {
                         val info = runCatching { apkReader(c) }.getOrNull()

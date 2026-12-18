@@ -243,4 +243,6 @@
     <string name="review_chat_backup">Backup das conversas do %s</string>
     <string name="review_kept_newest">Mais recente, mantido</string>
     <string name="trash_restore_failed">Não foi possível restaurar. O local de origem pode estar cheio, removido ou sem permissão de gravação.</string>
+    <string name="extract_confirm_title">Extrair %s?</string>
+    <string name="extract_confirm_body">Os arquivos vão para esta pasta.</string>
 </resources>

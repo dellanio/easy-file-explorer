@@ -38,6 +38,9 @@ object CleanerRules {
 
     fun isTemp(name: String) = TEMP.matches(name)
 
+    /** A temporary file untouched for a day: a download or copy still in progress is left alone. */
+    fun isStaleTemp(name: String, modified: Long, now: Long) = isTemp(name) && now - modified >= DAY_MS
+
     private val CHAT_BACKUP = Regex("(?:^|/)(WhatsApp Business|WhatsApp)/Databases/[^/]*\\.crypt\\d+$")
 
     /** "WhatsApp" or "WhatsApp Business" for a chat backup in that app's Databases folder, else null. */

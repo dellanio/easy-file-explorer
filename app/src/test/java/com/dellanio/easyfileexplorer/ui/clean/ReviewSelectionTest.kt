@@ -39,4 +39,11 @@ class ReviewSelectionTest {
         s.selectAll(d, true)
         assertEquals(setOf("/x"), s.picked.value)
     }
+
+    @Test fun oldDownloadsStartUnselected() {
+        val old = listOf(Candidate("/s/Download/a.pdf", 5, CleanGroup.OLD_DOWNLOADS), Candidate("/s/Download/b.zip", 9, CleanGroup.OLD_DOWNLOADS))
+        val s = ReviewSelection()
+        s.start(CleanGroup.OLD_DOWNLOADS, old)
+        assertEquals(emptySet<String>(), s.picked.value)
+    }
 }

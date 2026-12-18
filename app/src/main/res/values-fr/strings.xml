@@ -243,4 +243,6 @@
     <string name="review_chat_backup">Sauvegarde des discussions %s</string>
     <string name="review_kept_newest">La plus récente, conservée</string>
     <string name="trash_restore_failed">Restauration impossible. L’emplacement d’origine est peut-être plein, retiré ou protégé en écriture.</string>
+    <string name="extract_confirm_title">Extraire %s ?</string>
+    <string name="extract_confirm_body">Ses fichiers iront dans ce dossier.</string>
 </resources>

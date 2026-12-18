@@ -44,6 +44,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -88,6 +89,7 @@ private sealed interface DialogState {
     data object NewFolder : DialogState
     data class Props(val item: FileItem) : DialogState
     data class RenameVolume(val volume: Volume) : DialogState
+    data class ConfirmExtract(val zip: File) : DialogState
 }
 
 @Composable
@@ -134,7 +136,7 @@ fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((
             selecting -> vm.toggle(item)
             item.isDir -> vm.open(File(item.path))
             item.category == Category.IMAGE && onOpenImage != null -> onOpenImage(item, ui.sort)
-            item.category == Category.ARCHIVE && item.name.endsWith(".zip", true) -> vm.extract(File(item.path))
+            item.category == Category.ARCHIVE && item.name.endsWith(".zip", true) -> dialog = DialogState.ConfirmExtract(File(item.path))
             else -> if (!FileIntents.open(context, File(item.path), openWith)) scope.launch { snack.showSnackbar(noApp) }
         }
     }
@@ -217,6 +219,13 @@ fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((
         DialogState.NewFolder -> NameDialog(stringResource(R.string.action_new_folder), "", stringResource(R.string.action_create),
             onDismiss = { dialog = null }) { name -> vm.createFolder(name) { dialog = null } }
         is DialogState.Props -> PropertiesDialog(d.item, vm::countTree) { dialog = null }
+        is DialogState.ConfirmExtract -> AlertDialog(
+            onDismissRequest = { dialog = null },
+            title = { Text(stringResource(R.string.extract_confirm_title, d.zip.name)) },
+            text = { Text(stringResource(R.string.extract_confirm_body)) },
+            confirmButton = { TextButton(onClick = { vm.extract(d.zip); dialog = null }) { Text(stringResource(R.string.action_extract)) } },
+            dismissButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.action_cancel)) } },
+        )
         is DialogState.RenameVolume -> NameDialog(stringResource(R.string.vol_rename), d.volume.label, stringResource(R.string.action_save),
             allowBlank = true, supporting = stringResource(R.string.vol_rename_hint), onDismiss = { dialog = null }) { name -> vm.renameVolume(d.volume, name); dialog = null }
     }

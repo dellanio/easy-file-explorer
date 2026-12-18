@@ -62,4 +62,16 @@ class FileListerTest {
         }
         assertEquals(ListResult.Locked, lister.list(locked, SortOrder(SortKey.NAME, true), false))
     }
+
+    @Test fun androidDataThatShowsNothingIsLockedNotEmpty() {
+        val data = File(tmp.root, "Android/data").apply { mkdirs() }
+        val obb = File(tmp.root, "Android/obb").apply { mkdirs() }
+        assertEquals(ListResult.Locked, lister.list(data, SortOrder(SortKey.NAME, true), false))
+        assertEquals(ListResult.Locked, lister.list(obb, SortOrder(SortKey.NAME, true), false))
+    }
+
+    @Test fun anOrdinaryEmptyFolderIsStillEmpty() {
+        val d = File(tmp.root, "Documents/data").apply { mkdirs() }
+        assertEquals(ListResult.Ok(emptyList()), lister.list(d, SortOrder(SortKey.NAME, true), false))
+    }
 }

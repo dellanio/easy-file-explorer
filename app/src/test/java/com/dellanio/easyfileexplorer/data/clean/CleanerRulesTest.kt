@@ -56,4 +56,12 @@ class CleanerRulesTest {
         assertFalse(CleanerRules.isRedundantApk(ApkInfo("other", 1), installed))
         assertFalse(CleanerRules.isRedundantApk(null, installed))
     }
+
+    @Test fun aTempFileStillBeingWrittenIsNotSuggested() {
+        val now = 10L * 24 * 60 * 60 * 1000
+        val hour = 60L * 60 * 1000
+        assertFalse(CleanerRules.isStaleTemp("video.mp4.crdownload", modified = now - hour, now = now))
+        assertTrue(CleanerRules.isStaleTemp("video.mp4.crdownload", modified = now - 25 * hour, now = now))
+        assertFalse(CleanerRules.isStaleTemp("notes.txt", modified = now - 25 * hour, now = now))
+    }
 }

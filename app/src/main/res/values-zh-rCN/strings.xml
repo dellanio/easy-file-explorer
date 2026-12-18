@@ -233,4 +233,6 @@
     <string name="review_chat_backup">%s 聊天备份</string>
     <string name="review_kept_newest">最新，已保留</string>
     <string name="trash_restore_failed">无法恢复。原位置可能已满、已移除或不可写入。</string>
+    <string name="extract_confirm_title">解压 %s？</string>
+    <string name="extract_confirm_body">文件将解压到此文件夹。</string>
 </resources>

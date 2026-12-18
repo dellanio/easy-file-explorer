@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.2
+
+- `Android/data` and `Android/obb` show as locked by Android instead of as empty folders.
+- Tapping a ZIP asks before extracting it (the menu's Extract still extracts at once).
+- "Old downloads" starts with nothing selected, like "Large files".
+- Temporary files (`.part`, `.crdownload`, `.tmp`) are suggested only after a day untouched, so a
+  download still in progress is never offered for removal.
+- Privacy notes cover Live, Search and the background-work permissions.
+
 ## v1.0.1
 
 - Cleaner: WhatsApp and WhatsApp Business chat backups in "Large files" are labelled as such, and the

@@ -239,4 +239,6 @@
     <string name="review_chat_backup">%s chat backup</string>
     <string name="review_kept_newest">Newest, kept</string>
     <string name="trash_restore_failed">Could not restore. The original location may be full, removed or not writable.</string>
+    <string name="extract_confirm_title">Extract %s?</string>
+    <string name="extract_confirm_body">Its files go into this folder.</string>
 </resources>
