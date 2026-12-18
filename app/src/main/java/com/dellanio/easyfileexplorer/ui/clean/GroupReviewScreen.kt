@@ -87,7 +87,7 @@ fun GroupReviewScreen(group: CleanGroup, onClose: () -> Unit, vm: CleanViewModel
                 Text(stringResource(R.string.review_selected, formatSize(pickedSize)), style = MaterialTheme.typography.titleSmall)
                 Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextButton(onClick = { confirm = true }, enabled = picked.isNotEmpty(), modifier = Modifier.weight(1f)) {
-                        Text(stringResource(R.string.review_delete_forever), color = if (picked.isNotEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.review_delete_forever), color = if (picked.isNotEmpty()) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f))
                     }
                     Button(onClick = { vm.remove(group, permanent = false) { if (vm.state.value.groups[group].orEmpty().none { !it.keep }) onClose() } }, enabled = picked.isNotEmpty(), modifier = Modifier.weight(1f)) {
                         Text(stringResource(R.string.review_move_trash))
