@@ -1,5 +1,6 @@
 package com.dellanio.easyfileexplorer.ui.clean
 
+import com.dellanio.easyfileexplorer.data.trash.restoreAll
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -45,8 +46,13 @@ class CleanViewModel(app: Application) : AndroidViewModel(app) {
         refreshTrash(); done(n)
     }
 
+    private val _restoreFailed = MutableStateFlow(false)
+    /** True after a restore failed, until the next restore attempt. */
+    val restoreFailed: StateFlow<Boolean> = _restoreFailed.asStateFlow()
+
     fun restore(root: File, e: TrashEntry) = viewModelScope.launch {
-        withContext(Dispatchers.IO) { TrashStore(root).restore(e) }; refreshTrash()
+        _restoreFailed.value = withContext(Dispatchers.IO) { restoreAll(listOf(root to e)) } > 0
+        refreshTrash()
     }
 
     fun deleteForever(root: File, e: TrashEntry) = viewModelScope.launch {

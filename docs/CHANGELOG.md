@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.1
+
+- Cleaner: WhatsApp and WhatsApp Business chat backups in "Large files" are labelled as such, and the
+  newest one of each app is kept and cannot be selected, since it is the copy that restores the chats.
+- Paths read as "Internal › WhatsApp › Media" instead of "/storage/emulated/0/Android/media/…".
+- "Recently added" leaves out the files apps write for themselves (chat backups, sticker thumbnails,
+  hidden folders).
+- A trash restore that fails now says so, in the trash and after "Undo".
+
 ## v1.0.0 — first release
 
 - 3D folder app icon, also shown as the logo on the first screen.

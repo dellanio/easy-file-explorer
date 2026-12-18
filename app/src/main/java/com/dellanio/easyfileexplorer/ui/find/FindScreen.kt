@@ -1,5 +1,6 @@
 package com.dellanio.easyfileexplorer.ui.find
 
+import com.dellanio.easyfileexplorer.ui.components.rememberHumanPath
 import android.text.format.DateUtils
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -141,7 +142,7 @@ private fun PlaceRow(p: PlaceInfo, onClick: () -> Unit) {
             Icon(p.place.kind.icon(), null, Modifier.size(24.dp))
             Column(Modifier.weight(1f)) {
                 Text(stringResource(p.place.kind.label()), style = MaterialTheme.typography.titleSmall)
-                Text(p.place.folder.path, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                Text(rememberHumanPath()(p.place.folder.path), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             }
             Column(horizontalAlignment = Alignment.End) {
@@ -165,7 +166,7 @@ private fun FoundRow(f: IndexedFile, onClick: () -> Unit) {
         FileThumb(item, 48.dp)
         Column(Modifier.weight(1f)) {
             Text(f.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(File(f.path).parent.orEmpty(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            Text(rememberHumanPath()(File(f.path).parent.orEmpty()), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             Text(formatSize(f.size) + " · " + DateUtils.getRelativeTimeSpanString(f.modified), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

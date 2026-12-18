@@ -58,7 +58,13 @@ class Cleaner(
                 out.getValue(CleanGroup.DUPLICATES) += Candidate(f.path, f.length(), CleanGroup.DUPLICATES, duplicateSetId = "set$i", keep = j == 0, modified = f.lastModified())
             }
         }
-        results = out.mapValues { (g, list) -> if (g == CleanGroup.DUPLICATES) list else list.sortedByDescending { it.size } }
+        results = out.mapValues { (g, list) ->
+            when (g) {
+                CleanGroup.DUPLICATES -> list
+                CleanGroup.LARGE_FILES -> CleanerRules.protectNewestChatBackups(list).sortedByDescending { it.size }
+                else -> list.sortedByDescending { it.size }
+            }
+        }
     }
 
     val analyzed: Boolean get() = results.isNotEmpty()

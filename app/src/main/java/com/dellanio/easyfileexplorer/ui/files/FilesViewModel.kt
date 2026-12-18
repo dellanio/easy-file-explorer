@@ -1,5 +1,6 @@
 package com.dellanio.easyfileexplorer.ui.files
 
+import com.dellanio.easyfileexplorer.data.trash.restoreAll
 import android.app.Application
 import android.os.Environment
 import androidx.lifecycle.AndroidViewModel
@@ -213,8 +214,9 @@ class FilesViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun undoTrash(entries: List<Pair<File, TrashEntry>>) = viewModelScope.launch {
-        withContext(Dispatchers.IO) { entries.forEach { (root, e) -> TrashStore(root).restore(e) } }
+        val failed = withContext(Dispatchers.IO) { restoreAll(entries) }
         reload()
+        if (failed > 0) _events.tryEmit(FilesEvent.Failed(FailReason.IO_ERROR))
     }
 
     fun toggleFavorite(path: String, isFav: Boolean) = viewModelScope.launch {

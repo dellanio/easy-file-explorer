@@ -240,4 +240,7 @@
         <item quantity="many">%d fichiers</item>
         <item quantity="other">%d fichiers</item>
     </plurals>
+    <string name="review_chat_backup">Sauvegarde des discussions %s</string>
+    <string name="review_kept_newest">La plus récente, conservée</string>
+    <string name="trash_restore_failed">Restauration impossible. L’emplacement d’origine est peut-être plein, retiré ou protégé en écriture.</string>
 </resources>

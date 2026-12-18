@@ -38,6 +38,21 @@ object CleanerRules {
 
     fun isTemp(name: String) = TEMP.matches(name)
 
+    private val CHAT_BACKUP = Regex("(?:^|/)(WhatsApp Business|WhatsApp)/Databases/[^/]*\\.crypt\\d+$")
+
+    /** "WhatsApp" or "WhatsApp Business" for a chat backup in that app's Databases folder, else null. */
+    fun chatBackupApp(path: String): String? = CHAT_BACKUP.find(path.replace('\\', '/'))?.groupValues?.get(1)
+
+    /**
+     * Labels chat backups with their app (in [Candidate.reason]) and keeps the newest one of each app,
+     * so it cannot be selected: it is the copy that restores the conversations.
+     */
+    fun protectNewestChatBackups(list: List<Candidate>): List<Candidate> {
+        val app = list.associate { it.path to chatBackupApp(it.path) }
+        val newest = list.filter { app[it.path] != null }.groupBy { app[it.path] }.values.map { g -> g.maxBy { it.modified }.path }.toSet()
+        return list.map { c -> app[c.path]?.let { c.copy(reason = it, keep = c.path in newest) } ?: c }
+    }
+
     fun isThumbnailDir(name: String) = name == ".thumbnails"
 
     fun isRedundantApk(info: ApkInfo?, installed: InstalledPackages): Boolean {

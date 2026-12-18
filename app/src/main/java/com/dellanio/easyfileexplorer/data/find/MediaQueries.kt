@@ -81,14 +81,16 @@ object MediaQueries {
         val q = Bundle().apply {
             putString(ContentResolver.QUERY_ARG_SQL_SELECTION, "${MediaStore.MediaColumns.MIME_TYPE} IS NOT NULL AND ${notTrash()} AND ${MediaStore.MediaColumns.DISPLAY_NAME} NOT LIKE '.%'")
             putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, "${MediaStore.MediaColumns.DATE_ADDED} DESC")
-            putInt(ContentResolver.QUERY_ARG_LIMIT, limit)
+            putInt(ContentResolver.QUERY_ARG_LIMIT, limit * 4) // room for the app files filtered out below
         }
         val out = ArrayList<IndexedFile>()
         runCatching {
             context.contentResolver.query(files, proj, q, null)?.use { c ->
                 while (c.moveToNext()) {
                     val path = c.getString(0) ?: continue
+                    if (RecentNoise.isNoise(path)) continue
                     out += IndexedFile(path, c.getString(1) ?: File(path).name, c.getLong(2), c.getLong(3) * 1000)
+                    if (out.size == limit) break
                 }
             }
         }

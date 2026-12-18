@@ -240,4 +240,7 @@
         <item quantity="many">%d archivos</item>
         <item quantity="other">%d archivos</item>
     </plurals>
+    <string name="review_chat_backup">Copia de seguridad de chats de %s</string>
+    <string name="review_kept_newest">Más reciente, se conserva</string>
+    <string name="trash_restore_failed">No se pudo restaurar. La ubicación original puede estar llena, extraída o sin permiso de escritura.</string>
 </resources>

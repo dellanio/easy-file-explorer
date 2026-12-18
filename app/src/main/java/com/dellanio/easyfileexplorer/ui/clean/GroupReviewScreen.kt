@@ -1,5 +1,6 @@
 package com.dellanio.easyfileexplorer.ui.clean
 
+import com.dellanio.easyfileexplorer.ui.components.rememberHumanPath
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -121,11 +122,13 @@ private fun CandidateRow(c: Candidate, checked: Boolean, onToggle: () -> Unit) {
         FileThumb(item, 44.dp)
         Column(Modifier.weight(1f)) {
             Text(f.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-            Text(f.parent.orEmpty(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            Text(rememberHumanPath()(f.parent.orEmpty()), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            if (c.group == CleanGroup.LARGE_FILES && c.reason != null)
+                Text(stringResource(R.string.review_chat_backup, c.reason), style = MaterialTheme.typography.labelMedium, color = EasyTheme.colors.accentText)
         }
         Column(horizontalAlignment = Alignment.End) {
             if (c.size > 0) Text(formatSize(c.size), style = MaterialTheme.typography.labelLarge)
-            if (c.keep) Text(stringResource(R.string.review_kept), style = MaterialTheme.typography.labelMedium, color = EasyTheme.colors.accentText)
+            if (c.keep) Text(stringResource(if (c.group == CleanGroup.LARGE_FILES) R.string.review_kept_newest else R.string.review_kept), style = MaterialTheme.typography.labelMedium, color = EasyTheme.colors.accentText)
         }
         if (!c.keep) Checkbox(checked, onCheckedChange = { onToggle() },
             colors = CheckboxDefaults.colors(checkedColor = MaterialTheme.colorScheme.primary))

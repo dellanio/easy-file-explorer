@@ -236,4 +236,7 @@
         <item quantity="one">%d file</item>
         <item quantity="other">%d files</item>
     </plurals>
+    <string name="review_chat_backup">%s chat backup</string>
+    <string name="review_kept_newest">Newest, kept</string>
+    <string name="trash_restore_failed">Could not restore. The original location may be full, removed or not writable.</string>
 </resources>

@@ -48,6 +48,7 @@ import java.io.File
 fun TrashScreen(onClose: () -> Unit, vm: CleanViewModel = viewModel()) {
     val trash by vm.trash.collectAsState()
     val settings by vm.settings.collectAsState(initial = Settings())
+    val restoreFailed by vm.restoreFailed.collectAsState()
     var confirmEmpty by remember { mutableStateOf(false) }
     var confirmOne by remember { mutableStateOf<Pair<File, com.dellanio.easyfileexplorer.data.trash.TrashEntry>?>(null) }
 
@@ -59,6 +60,8 @@ fun TrashScreen(onClose: () -> Unit, vm: CleanViewModel = viewModel()) {
         }
         Text(stringResource(R.string.trash_retention, settings.trashRetentionDays), style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+        if (restoreFailed) Text(stringResource(R.string.trash_restore_failed), style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
         if (trash.isEmpty()) {
             Text(stringResource(R.string.trash_none), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(24.dp))
             return@Column

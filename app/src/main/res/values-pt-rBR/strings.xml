@@ -240,4 +240,7 @@
         <item quantity="many">%d arquivos</item>
         <item quantity="other">%d arquivos</item>
     </plurals>
+    <string name="review_chat_backup">Backup das conversas do %s</string>
+    <string name="review_kept_newest">Mais recente, mantido</string>
+    <string name="trash_restore_failed">Não foi possível restaurar. O local de origem pode estar cheio, removido ou sem permissão de gravação.</string>
 </resources>

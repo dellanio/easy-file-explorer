@@ -1,5 +1,6 @@
 package com.dellanio.easyfileexplorer.ui.files
 
+import com.dellanio.easyfileexplorer.ui.components.rememberHumanPath
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,6 +99,7 @@ fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((
     val op by vm.operations.state.collectAsState()
     val conflict by vm.operations.conflict.collectAsState()
     val context = LocalContext.current
+    val humanPathOf = rememberHumanPath()
     val snack = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var dialog by remember { mutableStateOf<DialogState?>(null) }
@@ -150,7 +152,7 @@ fun FilesScreen(startPath: String?, onOpenLive: () -> Unit = {}, onOpenImage: ((
                     if (!ui.searchRunning && ui.searchResults.isEmpty()) EmptyState(Icons.Rounded.SearchOff, stringResource(R.string.search_none), null)
                     else LazyColumn(contentPadding = PaddingValues(bottom = 120.dp)) {
                         items(ui.searchResults, key = { it.path }) { item ->
-                            FileRow(item, false, false, onClick = { openItem(item, ui.searchResults) }, onLongClick = {}, subtitle = File(item.path).parent)
+                            FileRow(item, false, false, onClick = { openItem(item, ui.searchResults) }, onLongClick = {}, subtitle = humanPathOf(File(item.path).parent.orEmpty()))
                         }
                     }
                 } else when (val r = ui.result) {
