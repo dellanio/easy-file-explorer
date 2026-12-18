@@ -31,14 +31,14 @@ fun LogoMark(modifier: Modifier = Modifier) {
     )
 }
 
-/** Logo and "Llanio Files" wordmark at the top of the first screen. */
+/** Logo and "LLanio Files" wordmark at the top of the first screen. */
 @Composable
 fun BrandHeader(modifier: Modifier = Modifier) {
     Row(modifier.semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         LogoMark()
         Text(
             buildAnnotatedString {
-                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Llanio") }
+                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("LLanio") }
                 withStyle(SpanStyle(fontWeight = FontWeight.Normal, color = MaterialTheme.colorScheme.onSurfaceVariant)) { append(" Files") }
             },
             style = MaterialTheme.typography.headlineSmall,
