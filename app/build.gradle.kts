@@ -89,3 +89,9 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 }
+
+// Lint's own tool classpath pulls Guava 33.4.0 (CVE-2026-102554, fixed in 33.7.2). It is build-time only
+// and never ships in the APK, but use a fixed release anyway.
+configurations.matching { it.name == "androidLintTool" }.configureEach {
+    resolutionStrategy.force("com.google.guava:guava:33.8.0-jre")
+}
