@@ -16,6 +16,8 @@ enum class AgeFilter(val days: Int?) {
     fun accepts(modified: Long, now: Long) = days == null || now - modified <= days * 24L * 60 * 60 * 1000
 }
 
+data class SearchResult(val items: List<IndexedFile>, val total: Int)
+
 /** Narrows a search by kind of file, size and age; with no text typed, an active filter lists every match. */
 data class SearchFilter(val category: Category? = null, val size: SizeFilter = SizeFilter.ANY, val age: AgeFilter = AgeFilter.ANY) {
     val isActive: Boolean get() = category != null || size != SizeFilter.ANY || age != AgeFilter.ANY
@@ -33,13 +35,15 @@ class NameIndex(entries: List<IndexedFile>) {
 
     fun find(query: String, limit: Int = 200): List<IndexedFile> = find(query, SearchFilter(), 0L, limit)
 
-    fun find(query: String, filter: SearchFilter, now: Long, limit: Int = 200): List<IndexedFile> {
+    fun find(query: String, filter: SearchFilter, now: Long, limit: Int = 200): List<IndexedFile> = search(query, filter, now, limit).items
+
+    /** The first [limit] matches in order, and how many matched in all. */
+    fun search(query: String, filter: SearchFilter, now: Long, limit: Int = 200): SearchResult {
         val words = SearchIndex.fold(query).split(Regex("\\s+")).filter { it.isNotEmpty() }
-        if (words.isEmpty() && !filter.isActive) return emptyList()
-        val matches = folded.asSequence()
-            .filter { (n, f) -> words.all { n.contains(it) } && filter.accepts(f, now) }
+        if (words.isEmpty() && !filter.isActive) return SearchResult(emptyList(), 0)
+        val matches = folded.filter { (n, f) -> words.all { n.contains(it) } && filter.accepts(f, now) }
         val ordered = if (words.isEmpty()) matches.sortedByDescending { it.second.modified }
         else matches.sortedWith(compareBy<Pair<String, IndexedFile>> { (n, _) -> if (n.startsWith(words[0])) 0 else 1 }.thenByDescending { it.second.modified })
-        return ordered.take(limit).map { it.second }.toList()
+        return SearchResult(ordered.take(limit).map { it.second }, matches.size)
     }
 }

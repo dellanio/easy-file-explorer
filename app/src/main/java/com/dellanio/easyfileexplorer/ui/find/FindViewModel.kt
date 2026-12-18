@@ -39,6 +39,9 @@ class FindViewModel(app: Application) : AndroidViewModel(app) {
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
     private val _results = MutableStateFlow<List<IndexedFile>?>(null)
+    private val _total = MutableStateFlow(0)
+    /** How many files matched in all; more than [results] holds when the list was cut. */
+    val total: StateFlow<Int> = _total.asStateFlow()
     /** null while nothing is typed. */
     val results: StateFlow<List<IndexedFile>?> = _results.asStateFlow()
     private val _searching = MutableStateFlow(false)
@@ -58,7 +61,9 @@ class FindViewModel(app: Application) : AndroidViewModel(app) {
             combine(_query.debounce(250), _filter) { q, f -> q to f }.distinctUntilChanged().collectLatest { (q, f) ->
                 if (q.isBlank() && !f.isActive) { _results.value = null; return@collectLatest }
                 _searching.value = true
-                _results.value = withContext(Dispatchers.Default) { index.await().find(q, f, System.currentTimeMillis()) }
+                val r = withContext(Dispatchers.Default) { index.await().search(q, f, System.currentTimeMillis()) }
+                _total.value = r.total
+                _results.value = r.items
                 _searching.value = false
             }
         }

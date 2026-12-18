@@ -134,6 +134,7 @@ fun WhatsAppScreen(onOpenType: (WaType) -> Unit, onClose: () -> Unit, vm: WhatsA
 fun WhatsAppReviewScreen(type: WaType, onClose: () -> Unit, vm: WhatsAppViewModel) {
     val s by vm.state.collectAsState()
     val picked by vm.picked.collectAsState()
+    val progress by vm.progress.collectAsState()
     val context = LocalContext.current
     val res = LocalResources.current
     val list = remember(s, type) { vm.filesOf(type) }
@@ -172,12 +173,19 @@ fun WhatsAppReviewScreen(type: WaType, onClose: () -> Unit, vm: WhatsAppViewMode
         }
         Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 6.dp) {
             Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                Text(stringResource(R.string.review_selected, formatSize(pickedSize)), style = MaterialTheme.typography.titleSmall)
+                val p = progress
+                if (p != null) {
+                    Text(stringResource(R.string.wa_moving, p.first, p.second), style = MaterialTheme.typography.titleSmall)
+                    LinearProgressIndicator(
+                        progress = { if (p.second == 0) 0f else p.first.toFloat() / p.second },
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp), color = EasyTheme.colors.accent, trackColor = EasyTheme.colors.track,
+                    )
+                } else Text(stringResource(R.string.review_selected, formatSize(pickedSize)), style = MaterialTheme.typography.titleSmall)
                 Button(
                     onClick = {
                         vm.trash(type) { n -> Toast.makeText(context, res.getQuantityString(R.plurals.wa_trashed, n, n), Toast.LENGTH_SHORT).show() }
                     },
-                    enabled = picked.isNotEmpty(), modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                    enabled = picked.isNotEmpty() && progress == null, modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 ) { Text(stringResource(R.string.review_move_trash)) }
             }
         }

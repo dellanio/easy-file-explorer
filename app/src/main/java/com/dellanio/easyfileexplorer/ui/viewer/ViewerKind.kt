@@ -81,11 +81,13 @@ data class TextPreview(val text: String, val truncated: Boolean) {
 object PdfSizing {
     const val MAX_SIDE = 4096
     const val MAX_PIXELS = 4_000_000L // about 16 MB in ARGB_8888
+    /** For the one page being zoomed: about 48 MB, still under Android's limit for drawing a bitmap. */
+    const val MAX_PIXELS_ZOOMED = 12_000_000L
 
-    fun bitmapSize(targetWidth: Int, pageWidth: Int, pageHeight: Int): Pair<Int, Int> {
+    fun bitmapSize(targetWidth: Int, pageWidth: Int, pageHeight: Int, maxPixels: Long = MAX_PIXELS): Pair<Int, Int> {
         val w = targetWidth.coerceAtLeast(1)
         val h = (w.toLong() * pageHeight.coerceAtLeast(1) / pageWidth.coerceAtLeast(1)).toInt().coerceAtLeast(1)
-        val scale = minOf(1.0, MAX_SIDE.toDouble() / w, MAX_SIDE.toDouble() / h, kotlin.math.sqrt(MAX_PIXELS.toDouble() / (w.toLong() * h)))
+        val scale = minOf(1.0, MAX_SIDE.toDouble() / w, MAX_SIDE.toDouble() / h, kotlin.math.sqrt(maxPixels.toDouble() / (w.toLong() * h)))
         if (scale >= 1.0) return w to h
         return (w * scale).roundToInt().coerceAtLeast(1) to (h * scale).roundToInt().coerceAtLeast(1)
     }

@@ -300,4 +300,6 @@
     <string name="viewer_pdf_page">Página %1$d de %2$d</string>
     <string name="viewer_text_cut">Solo se muestra el primer 1 MB. Usa Abrir con para ver el resto.</string>
     <string name="apps_loading">Cargando apps…</string>
+    <string name="find_results_capped">Se muestran los primeros %1$d. Escribe más o usa un filtro para afinar.</string>
+    <string name="wa_moving">Moviendo %1$d de %2$d…</string>
 </resources>

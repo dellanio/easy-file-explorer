@@ -108,6 +108,7 @@ fun FindScreen(onOpenFolder: (String) -> Unit, onOpenWhatsApp: () -> Unit, onOpe
     val results by vm.results.collectAsState()
     val searching by vm.searching.collectAsState()
     val filter by vm.filter.collectAsState()
+    val total by vm.total.collectAsState()
 
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { Text(stringResource(R.string.nav_find), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.padding(bottom = 4.dp)) }
@@ -133,8 +134,12 @@ fun FindScreen(onOpenFolder: (String) -> Unit, onOpenWhatsApp: () -> Unit, onOpe
         if (found != null) {
             item {
                 Text(
-                    if (found.isEmpty() && !searching) stringResource(R.string.search_none) else pluralStringResource(R.plurals.find_results, found.size, found.size),
+                    if (found.isEmpty() && !searching) stringResource(R.string.search_none) else pluralStringResource(R.plurals.find_results, total, total),
                     style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp),
+                )
+                if (total > found.size) Text(
+                    stringResource(R.string.find_results_capped, found.size),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             items(found, key = { "r" + it.path }) { f -> FoundRow(f, onClick = { if (!onOpenFile(f.path)) onOpenFolder(File(f.path).parent ?: f.path) }) }

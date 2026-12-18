@@ -68,6 +68,7 @@ object MediaQueries {
             context.contentResolver.query(files, proj, sel, null, null)?.use { c ->
                 while (c.moveToNext() && out.size < max) {
                     val path = c.getString(0) ?: continue
+                    if (SearchNoise.isTrash(path)) continue
                     val name = c.getString(1) ?: File(path).name
                     out += IndexedFile(path, name, c.getLong(2), c.getLong(3) * 1000, categoryOf(name, c.getString(4)))
                 }

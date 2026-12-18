@@ -35,27 +35,38 @@ class TrashStore(
 
     fun totalSize(): Long = synchronized(lock) { read() }.sumOf { it.size }
 
-    /** Moves each file to the trash; files that cannot be moved stay where they are and are left out. */
-    fun trash(files: List<File>): List<TrashEntry> {
+    /**
+     * Moves each file to the trash; files that cannot be moved stay where they are and are left out.
+     * [onProgress] gets how many files were handled so far. The index is written at most every
+     * half second and once at the end, so thousands of files do not rewrite it thousands of times; a
+     * payload moved just before a crash is still listed, under "Recovered from trash" (see [read]).
+     */
+    fun trash(files: List<File>, onProgress: (Int) -> Unit = {}): List<TrashEntry> = synchronized(lock) {
         val added = ArrayList<TrashEntry>()
-        for (f in files) {
-            if (!f.exists()) continue
-            val id = UUID.randomUUID().toString().replace("-", "").take(16)
-            val payload = File(dir, id)
-            val size = if (f.isDirectory) f.walkTopDown().filter { it.isFile }.sumOf { it.length() } else f.length()
-            val entry = TrashEntry(id, f.absolutePath, clock(), size, f.isDirectory)
-            synchronized(lock) {
-                ensureDir()
+        var current = read()
+        var dirty = false
+        var lastWrite = System.nanoTime()
+        ensureDir()
+        files.forEachIndexed { i, f ->
+            if (f.exists()) {
+                val id = UUID.randomUUID().toString().replace("-", "").take(16)
+                val payload = File(dir, id)
+                val size = if (f.isDirectory) f.walkTopDown().filter { it.isFile }.sumOf { it.length() } else f.length()
+                val entry = TrashEntry(id, f.absolutePath, clock(), size, f.isDirectory)
                 val moved = runCatching { mover(f, payload) }.getOrDefault(false)
                 if (!moved) {
                     if (payload.exists() && f.exists()) payload.deleteRecursively() // partial copy: original is intact
                 } else {
-                    write(read() + entry)
+                    current = current + entry
                     added += entry
+                    dirty = true
+                    if (System.nanoTime() - lastWrite > WRITE_EVERY_NS) { write(current); dirty = false; lastWrite = System.nanoTime() }
                 }
             }
+            onProgress(i + 1)
         }
-        return added
+        if (dirty) write(current)
+        added
     }
 
     fun restore(entry: TrashEntry): Result<File> = runCatching {
@@ -96,19 +107,28 @@ class TrashStore(
     }
 
     private fun read(): List<TrashEntry> {
-        if (!indexFile.exists()) return emptyList()
-        return runCatching { json.decodeFromString(serializer, indexFile.readText()) }.getOrElse { recover() }
+        val listed = if (!indexFile.exists()) emptyList()
+        else runCatching { json.decodeFromString(serializer, indexFile.readText()) }.getOrElse { return recover() }
+        val known = listed.mapTo(HashSet()) { it.id }
+        val orphans = payloads().filter { it.name !in known }
+        if (orphans.isEmpty()) return listed
+        val all = listed + orphans.map(::recovered)
+        write(all)
+        return all
+    }
+
+    private fun payloads(): List<File> = dir.listFiles().orEmpty()
+        .filter { it.name != ".nomedia" && !it.name.startsWith("index.json") && !it.name.endsWith(".tmp") }
+
+    private fun recovered(p: File): TrashEntry {
+        val size = if (p.isDirectory) p.walkTopDown().filter { it.isFile }.sumOf { it.length() } else p.length()
+        return TrashEntry(p.name, File(File(volumeRoot, "Recovered from trash"), p.name).absolutePath, p.lastModified(), size, p.isDirectory)
     }
 
     /** Keeps the unreadable index aside and lists every payload again, so nothing becomes invisible. */
     private fun recover(): List<TrashEntry> {
         indexFile.renameTo(File(dir, "index.json.corrupt-${clock()}"))
-        val rebuilt = dir.listFiles().orEmpty()
-            .filter { it.name != ".nomedia" && !it.name.startsWith("index.json") && !it.name.endsWith(".tmp") }
-            .map { p ->
-                val size = if (p.isDirectory) p.walkTopDown().filter { it.isFile }.sumOf { it.length() } else p.length()
-                TrashEntry(p.name, File(File(volumeRoot, "Recovered from trash"), p.name).absolutePath, p.lastModified(), size, p.isDirectory)
-            }
+        val rebuilt = payloads().map(::recovered)
         write(rebuilt)
         return rebuilt
     }
@@ -122,6 +142,7 @@ class TrashStore(
 
     companion object {
         private val locks = ConcurrentHashMap<String, Any>()
+        private const val WRITE_EVERY_NS = 500_000_000L
         private val json = Json { ignoreUnknownKeys = true }
         private val serializer = ListSerializer(TrashEntry.serializer())
 

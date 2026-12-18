@@ -65,9 +65,17 @@ object WhatsAppMedia {
      * Moves the chosen files to the trash of their volume. A file whose size changed since the scan
      * (WhatsApp may still be writing it) or that is gone is skipped. Returns how many were moved.
      */
-    fun trash(chosen: List<WaFile>, volumeRoots: List<File>): Int {
+    fun trash(chosen: List<WaFile>, volumeRoots: List<File>, onProgress: (Int) -> Unit = {}): Int {
         val valid = chosen.map { it to File(it.path) }.filter { (w, f) -> f.isFile && f.length() == w.size }.map { it.second }
+        var done = chosen.size - valid.size
+        onProgress(done)
         return valid.groupBy { f -> volumeRoots.filter { f.path.startsWith(it.path + File.separator) }.maxByOrNull { it.path.length } }
-            .entries.sumOf { (root, group) -> if (root == null) 0 else TrashStore(root).trash(group).size }
+            .entries.sumOf { (root, group) ->
+                val base = done
+                val n = if (root == null) 0 else TrashStore(root).trash(group) { onProgress(base + it) }.size
+                done = base + group.size
+                onProgress(done)
+                n
+            }
     }
 }

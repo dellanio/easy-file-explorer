@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.1
+
+- Search leaves out other apps' trash and recycle bins (Gallery's `Android/.Trash`, `.trashed-` files,
+  `.Trash-*`, `.recycle`).
+- When a search has more than 200 matches it shows the full count and says only the first 200 are listed.
+- Moving many WhatsApp files to the trash shows progress, and the button cannot start a second move.
+  The trash index is written in batches instead of once per file, and a file moved just before a crash
+  is still listed, under "Recovered from trash".
+- PDF pages are drawn again at the zoom level once a pinch settles, so zoomed text stays sharp.
+
 ## v1.1.0
 
 - WhatsApp cleanup by type: photos, videos, audio, voice messages, documents, stickers and GIFs from

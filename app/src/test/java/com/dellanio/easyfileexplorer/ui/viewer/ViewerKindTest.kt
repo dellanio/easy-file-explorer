@@ -65,4 +65,11 @@ class ViewerLimitsTest {
         assertTrue(h <= PdfSizing.MAX_SIDE && w.toLong() * h <= PdfSizing.MAX_PIXELS)
         assertEquals(4096, h)
     }
+
+    @Test fun zoomedPageMayUseTheLargerBudget() {
+        val (w, h) = PdfSizing.bitmapSize(2880, 595, 842, PdfSizing.MAX_PIXELS_ZOOMED)
+        assertEquals(2880 to 4075, w to h)
+        assertTrue(w.toLong() * h <= PdfSizing.MAX_PIXELS_ZOOMED)
+        assertTrue(PdfSizing.bitmapSize(2880, 595, 842).let { (a, b) -> a.toLong() * b <= PdfSizing.MAX_PIXELS })
+    }
 }

@@ -1,5 +1,10 @@
 package com.dellanio.easyfileexplorer.ui.viewer
 
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlin.math.roundToInt
 import android.widget.Toast
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -171,10 +176,10 @@ private class PdfDoc(file: File) {
 
     fun ratio(i: Int): Float = sizes[i].let { (w, h) -> w.toFloat() / h.coerceAtLeast(1) }
 
-    suspend fun render(i: Int, width: Int): Bitmap? = lock.withLock {
+    suspend fun render(i: Int, width: Int, maxPixels: Long = PdfSizing.MAX_PIXELS): Bitmap? = lock.withLock {
         if (closed) return@withLock null
         renderer.openPage(i).use { p ->
-            val (bw, bh) = PdfSizing.bitmapSize(width, p.width, p.height)
+            val (bw, bh) = PdfSizing.bitmapSize(width, p.width, p.height, maxPixels)
             Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888).also {
                 it.eraseColor(AColor.WHITE)
                 p.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
@@ -190,15 +195,29 @@ private class PdfDoc(file: File) {
     }
 }
 
+@OptIn(kotlinx.coroutines.FlowPreview::class)
 @Composable
 private fun PdfPage(doc: PdfDoc, index: Int) {
     val ratio = remember(doc, index) { doc.ratio(index) }
     val width = LocalResources.current.displayMetrics.widthPixels
-    val bmp by produceState<ImageBitmap?>(null, doc, index) {
+    val zoom = rememberZoomableState()
+    // Pinch-zoom only enlarges the screen-width bitmap; once the zoom settles, the page is drawn again at
+    // that scale (up to 3x, within the zoomed-page memory budget) so text stays sharp.
+    val scale by produceState(1f, zoom) {
+        snapshotFlow { zoom.contentTransformation.scale.scaleX }
+            .map { s -> if (s < 1.2f) 1f else minOf(3f, (s * 2).roundToInt() / 2f) }
+            .distinctUntilChanged().debounce(250).collect { value = it }
+    }
+    val base by produceState<ImageBitmap?>(null, doc, index) {
         value = withContext(Dispatchers.IO) { runCatching { doc.render(index, width)?.asImageBitmap() }.getOrNull() }
     }
-    Box(Modifier.fillMaxWidth().aspectRatio(ratio).background(Color.White).zoomable(rememberZoomableState())) {
-        bmp?.let { Image(it, stringResource(R.string.viewer_pdf_page, index + 1, doc.pageCount), Modifier.fillMaxSize()) }
+    val sharp by produceState<ImageBitmap?>(null, doc, index, scale) {
+        value = if (scale <= 1f) null else withContext(Dispatchers.IO) {
+            runCatching { doc.render(index, (width * scale).toInt(), PdfSizing.MAX_PIXELS_ZOOMED)?.asImageBitmap() }.getOrNull()
+        }
+    }
+    Box(Modifier.fillMaxWidth().aspectRatio(ratio).background(Color.White).zoomable(zoom)) {
+        (sharp ?: base)?.let { Image(it, stringResource(R.string.viewer_pdf_page, index + 1, doc.pageCount), Modifier.fillMaxSize()) }
     }
 }
 

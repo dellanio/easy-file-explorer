@@ -47,9 +47,16 @@ class WhatsAppViewModel(app: Application) : AndroidViewModel(app) {
     fun clearPicked() { _picked.value = emptySet() }
 
     /** Moves the picked files of [type] to the trash; [done] gets how many moved. */
+    /** Files handled and files chosen while a move to the trash runs; null when idle. */
+    private val _progress = MutableStateFlow<Pair<Int, Int>?>(null)
+    val progress: StateFlow<Pair<Int, Int>?> = _progress.asStateFlow()
+
     fun trash(type: WaType, done: (Int) -> Unit) = viewModelScope.launch {
+        if (_progress.value != null) return@launch
         val chosen = filesOf(type).filter { it.path in _picked.value }
-        val n = withContext(Dispatchers.IO) { WhatsAppMedia.trash(chosen, roots()) }
+        _progress.value = 0 to chosen.size
+        val n = withContext(Dispatchers.IO) { WhatsAppMedia.trash(chosen, roots()) { _progress.value = it to chosen.size } }
+        _progress.value = null
         val gone = withContext(Dispatchers.IO) { chosen.filterNot { File(it.path).exists() }.map { it.path }.toSet() }
         _state.value = _state.value.copy(files = _state.value.files.filterNot { it.path in gone })
         _picked.value = emptySet()

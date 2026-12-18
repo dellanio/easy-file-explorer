@@ -294,4 +294,6 @@
     <string name="viewer_pdf_page">Page %1$d of %2$d</string>
     <string name="viewer_text_cut">Only the first 1 MB is shown. Use Open with to see the rest.</string>
     <string name="apps_loading">Loading apps…</string>
+    <string name="find_results_capped">Showing the first %1$d. Type more or add a filter to narrow it down.</string>
+    <string name="wa_moving">Moving %1$d of %2$d…</string>
 </resources>

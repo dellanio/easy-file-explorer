@@ -300,4 +300,6 @@
     <string name="viewer_pdf_page">Page %1$d sur %2$d</string>
     <string name="viewer_text_cut">Seul le premier Mo est affiché. Utilisez Ouvrir avec pour voir la suite.</string>
     <string name="apps_loading">Chargement des applis…</string>
+    <string name="find_results_capped">Affichage des %1$d premiers. Tapez plus ou ajoutez un filtre pour affiner.</string>
+    <string name="wa_moving">Déplacement de %1$d sur %2$d…</string>
 </resources>
