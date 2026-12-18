@@ -37,3 +37,32 @@ class ViewerKindTest {
         assertTrue(t.truncated)
     }
 }
+
+class ViewerLimitsTest {
+    @Test fun formatsTheBuiltInPlayerCannotPlayGoToOpenWith() {
+        listOf("a.wmv", "a.wma", "a.mid", "index.ts").forEach { assertNull(it, ViewerKind.of(it)) }
+        assertEquals(ViewerKind.MEDIA, ViewerKind.of("a.mkv"))
+    }
+
+    @Test fun textIsChunkedSoNoBlockIsHuge() {
+        val oneLongLine = "x".repeat(20_000)
+        val chunks = TextPreview.chunks(oneLongLine, maxChars = 4_000)
+        assertEquals(5, chunks.size)
+        assertTrue(chunks.all { it.length <= 4_000 })
+        assertEquals(oneLongLine, chunks.joinToString(""))
+    }
+
+    @Test fun shortLinesStayTogetherAndKeepTheirBreaks() {
+        val text = (1..10).joinToString("\n") { "line $it" }
+        val chunks = TextPreview.chunks(text, maxChars = 30)
+        assertTrue(chunks.all { it.length <= 30 })
+        assertEquals(text, chunks.joinToString(""))
+    }
+
+    @Test fun pdfPageBitmapStaysWithinBudget() {
+        assertEquals(1080 to 1528, PdfSizing.bitmapSize(1080, 595, 842))   // A4 fits: 1080 * 842 / 595 = 1528.3
+        val (w, h) = PdfSizing.bitmapSize(1080, 100, 4000)                   // receipt 1:40
+        assertTrue(h <= PdfSizing.MAX_SIDE && w.toLong() * h <= PdfSizing.MAX_PIXELS)
+        assertEquals(4096, h)
+    }
+}

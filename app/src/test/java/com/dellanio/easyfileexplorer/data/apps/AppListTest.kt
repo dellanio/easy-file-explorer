@@ -37,3 +37,24 @@ class AppListTest {
         assertEquals(File(dir, "Y_1.apk"), AppList.target(dir, "Y_1.apk"))
     }
 }
+
+class SafeCopyTest {
+    @get:Rule val tmp = TemporaryFolder()
+
+    @Test fun copyLeavesNoPartialFileOnFailure() {
+        val dir = tmp.newFolder("d")
+        val out = File(dir, "x.apk")
+        val ok = AppList.copySafely(File(dir, "missing.apk"), out)
+        assertEquals(false, ok)
+        assertEquals(0, dir.listFiles()!!.size)
+    }
+
+    @Test fun copyWritesTheWholeFile() {
+        val dir = tmp.newFolder("e")
+        val src = File(dir, "src.bin").apply { writeBytes(ByteArray(1000) { it.toByte() }) }
+        val out = File(dir, "x.apk")
+        assertEquals(true, AppList.copySafely(src, out))
+        assertEquals(src.readBytes().toList(), out.readBytes().toList())
+        assertEquals(setOf("src.bin", "x.apk"), dir.list()!!.toSet())
+    }
+}

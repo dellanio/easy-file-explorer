@@ -52,7 +52,6 @@ class AppRepository(private val context: Context) {
     fun saveApk(app: AppInfo): File? = runCatching {
         val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "EasyFileExplorer").apply { mkdirs() }
         val out = AppList.target(dir, AppList.exportName(app.label, app.versionName))
-        File(app.apkPath).inputStream().use { i -> out.outputStream().use { o -> i.copyTo(o) } }
-        out
+        out.takeIf { AppList.copySafely(File(app.apkPath), it) }
     }.getOrNull()
 }

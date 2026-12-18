@@ -37,7 +37,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -114,7 +113,7 @@ fun WhatsAppScreen(onOpenType: (WaType) -> Unit, onClose: () -> Unit, vm: WhatsA
             }
             items(WaType.entries.toList(), key = { it.name }) { t ->
                 val sum = summary[t]
-                SectionCard(Modifier.fillMaxWidth(), onClick = if (sum != null) ({ onOpenType(t) }) else null) {
+                SectionCard(Modifier.fillMaxWidth(), onClick = if (sum != null) ({ vm.clearPicked(); onOpenType(t) }) else null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(t.icon(), null, Modifier.size(24.dp))
                         Spacer(Modifier.width(14.dp))
@@ -137,7 +136,6 @@ fun WhatsAppReviewScreen(type: WaType, onClose: () -> Unit, vm: WhatsAppViewMode
     val picked by vm.picked.collectAsState()
     val context = LocalContext.current
     val res = LocalResources.current
-    LaunchedEffect(type) { vm.clearPicked() }
     val list = remember(s, type) { vm.filesOf(type) }
     val pickedSize = list.filter { it.path in picked }.sumOf { it.size }
     val humanPath = rememberHumanPath()

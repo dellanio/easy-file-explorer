@@ -42,4 +42,16 @@ object AppList {
         while (f.exists()) { f = File(dir, "${name.substringBeforeLast('.')} ($i).${name.substringAfterLast('.')}"); i++ }
         return f
     }
+
+    /** Copies [src] to [dst] through a ".part" file renamed at the end, so a failed copy leaves nothing behind. */
+    fun copySafely(src: File, dst: File): Boolean {
+        val part = File(dst.parentFile, dst.name + ".part")
+        return try {
+            src.inputStream().use { i -> part.outputStream().use { o -> i.copyTo(o) } }
+            part.renameTo(dst).also { if (!it) part.delete() }
+        } catch (e: java.io.IOException) {
+            part.delete()
+            false
+        }
+    }
 }

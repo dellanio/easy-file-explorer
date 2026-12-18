@@ -1,5 +1,19 @@
 package com.dellanio.easyfileexplorer.ui.viewer
 
+import android.widget.Toast
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import android.graphics.Bitmap
 import android.graphics.Color as AColor
 import android.graphics.pdf.PdfRenderer
@@ -79,10 +93,30 @@ private fun ViewerBar(file: File, onClose: () -> Unit, dark: Boolean) {
 fun MediaViewerScreen(path: String, onClose: () -> Unit) {
     val context = LocalContext.current
     val file = remember(path) { File(path) }
+    val openWith = stringResource(R.string.action_open_with)
+    val noApp = stringResource(R.string.no_app)
+    // Survives rotation, so playback resumes where it was instead of from the start.
+    var position by rememberSaveable(path) { mutableLongStateOf(0L) }
     val player = remember(path) {
-        ExoPlayer.Builder(context).build().apply { setMediaItem(MediaItem.fromUri(FileIntents.uri(context, file))); prepare(); playWhenReady = true }
+        ExoPlayer.Builder(context).build().apply {
+            setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
+            setMediaItem(MediaItem.fromUri(FileIntents.uri(context, file)))
+            seekTo(position)
+            prepare()
+            playWhenReady = true
+        }
     }
-    DisposableEffect(player) { onDispose { player.release() } }
+    DisposableEffect(player) {
+        val listener = object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                if (!FileIntents.open(context, file, openWith)) Toast.makeText(context, noApp, Toast.LENGTH_SHORT).show()
+                onClose()
+            }
+        }
+        player.addListener(listener)
+        onDispose { position = player.currentPosition; player.removeListener(listener); player.release() }
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { position = player.currentPosition; player.pause() }
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(
             factory = { PlayerView(it).apply { this.player = player; setShowNextButton(false); setShowPreviousButton(false); controllerShowTimeoutMs = 2500 } },
@@ -99,9 +133,13 @@ fun PdfViewerScreen(path: String, onClose: () -> Unit) {
     val file = remember(path) { File(path) }
     val openWith = stringResource(R.string.action_open_with)
     // null while loading; failure (a password or a damaged file) hands the PDF to another app.
+    val noApp = stringResource(R.string.no_app)
     val doc by produceState<Result<PdfDoc>?>(null, path) {
-        value = withContext(Dispatchers.IO) { runCatching { PdfDoc(file) } }
-        awaitDispose { value?.getOrNull()?.close() }
+        // Not cancellable, so a document opened while the user leaves is still closed below.
+        val r = withContext(NonCancellable + Dispatchers.IO) { runCatching { PdfDoc(file) } }
+        if (!isActive) { r.getOrNull()?.close(); return@produceState }
+        value = r
+        awaitDispose { r.getOrNull()?.close() }
     }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         ViewerBar(file, onClose, dark = false)
@@ -109,7 +147,10 @@ fun PdfViewerScreen(path: String, onClose: () -> Unit) {
         val d = result?.getOrNull()
         if (d == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            if (result != null) LaunchedEffect(path) { FileIntents.open(context, file, openWith); onClose() }
+            if (result != null) LaunchedEffect(path) {
+                if (!FileIntents.open(context, file, openWith)) Toast.makeText(context, noApp, Toast.LENGTH_SHORT).show()
+                onClose()
+            }
             return@Column
         }
         LazyColumn(contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -122,29 +163,38 @@ private class PdfDoc(file: File) {
     private val fd = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
     private val renderer = try { PdfRenderer(fd) } catch (e: Exception) { fd.close(); throw e }
     private val lock = Mutex()
-    val pageCount: Int get() = renderer.pageCount
+    private var closed = false
+    val pageCount: Int = renderer.pageCount
+    // Read once, on the thread that opens the document: PdfRenderer allows one open page at a time.
+    val sizes: List<Pair<Int, Int>> = (0 until pageCount).map { i -> renderer.openPage(i).use { it.width to it.height } }
 
-    fun ratio(i: Int): Float = renderer.openPage(i).use { it.width.toFloat() / it.height }
+    fun ratio(i: Int): Float = sizes[i].let { (w, h) -> w.toFloat() / h.coerceAtLeast(1) }
 
-    suspend fun render(i: Int, width: Int): Bitmap = lock.withLock {
+    suspend fun render(i: Int, width: Int): Bitmap? = lock.withLock {
+        if (closed) return@withLock null
         renderer.openPage(i).use { p ->
-            val h = (width.toFloat() * p.height / p.width).toInt().coerceAtLeast(1)
-            Bitmap.createBitmap(width, h, Bitmap.Config.ARGB_8888).also {
+            val (bw, bh) = PdfSizing.bitmapSize(width, p.width, p.height)
+            Bitmap.createBitmap(bw, bh, Bitmap.Config.ARGB_8888).also {
                 it.eraseColor(AColor.WHITE)
                 p.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
             }
         }
     }
 
-    fun close() { runCatching { renderer.close() }; runCatching { fd.close() } }
+    /** Waits for a page being drawn, then closes; runs on its own scope because the screen is already gone. */
+    fun close() {
+        CoroutineScope(Dispatchers.IO).launch {
+            lock.withLock { closed = true; runCatching { renderer.close() }; runCatching { fd.close() } }
+        }
+    }
 }
 
 @Composable
 private fun PdfPage(doc: PdfDoc, index: Int) {
-    val ratio = remember(doc, index) { runCatching { doc.ratio(index) }.getOrDefault(0.707f) }
+    val ratio = remember(doc, index) { doc.ratio(index) }
     val width = LocalResources.current.displayMetrics.widthPixels
     val bmp by produceState<ImageBitmap?>(null, doc, index) {
-        value = withContext(Dispatchers.IO) { runCatching { doc.render(index, width).asImageBitmap() }.getOrNull() }
+        value = withContext(Dispatchers.IO) { runCatching { doc.render(index, width)?.asImageBitmap() }.getOrNull() }
     }
     Box(Modifier.fillMaxWidth().aspectRatio(ratio).background(Color.White).zoomable(rememberZoomableState())) {
         bmp?.let { Image(it, stringResource(R.string.viewer_pdf_page, index + 1, doc.pageCount), Modifier.fillMaxSize()) }
@@ -162,7 +212,7 @@ fun TextViewerScreen(path: String, onClose: () -> Unit) {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         ViewerBar(file, onClose, dark = false)
         val p = preview ?: return@Column Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-        val chunks = remember(p) { p.text.lines().chunked(200).map { it.joinToString("\n") } }
+        val chunks = remember(p) { TextPreview.chunks(p.text) }
         SelectionContainer {
             LazyColumn(contentPadding = PaddingValues(16.dp)) {
                 if (p.truncated) item {
