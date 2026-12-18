@@ -100,6 +100,18 @@ permissão. Sem analytics, anúncios ou contas. Arquivos compartilhados passam p
 exportado com permissão de leitura de uso único, e a extração de ZIP recusa entradas que escapariam da
 pasta de destino. Detalhes em [docs/PRIVACY.md](docs/PRIVACY.md).
 
+## iOS
+
+Há uma versão SwiftUI em [`ios/`](ios/). Ela reproduz o painel, a navegação de pastas, os visualizadores, a busca, a limpeza e a lixeira dentro do sandbox do iOS. Detalhes e limites: [ios/README.md](ios/README.md).
+
+```bash
+cd ios
+xcodebuild -project LlanioFiles.xcodeproj -scheme LlanioFiles \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' build
+```
+
+Abra `ios/LlanioFiles.xcodeproj` no Xcode para rodar no simulador ou no aparelho.
+
 ## Build e testes
 
 Requisitos: JDK 21 e Android SDK (plataforma 37.1, build-tools 37.0.0).
