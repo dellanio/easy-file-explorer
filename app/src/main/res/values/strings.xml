@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">EasyFileExplorer</string>
+    <string name="app_name" translatable="false">Llanio Files</string>
     <string name="nav_cockpit">Cockpit</string>
     <string name="nav_files">Files</string>
     <string name="nav_clean">Clean</string>
     <string name="nav_settings">Settings</string>
     <string name="perm_title">Allow access to your files</string>
-    <string name="perm_body">To browse, organize and clean your internal storage and microSD card, Easy File Explorer needs “All files access”. Nothing leaves your phone: the app has no internet permission.</string>
+    <string name="perm_body">To browse, organize and clean your internal storage and microSD card, Llanio Files needs “All files access”. Nothing leaves your phone: the app has no internet permission.</string>
     <string name="perm_button">Open settings</string>
     <string name="perm_footnote">You can turn it off at any time in Android settings.</string>
 
@@ -275,14 +275,14 @@
     </plurals>
     <string name="apps_title">Apps</string>
     <string name="apps_sizes_title">See how much space each app uses</string>
-    <string name="apps_sizes_body">Android shares app, data and cache sizes only with apps you allow under Usage access. Turn it on for EasyFileExplorer in the list that opens. Nothing leaves the phone.</string>
+    <string name="apps_sizes_body">Android shares app, data and cache sizes only with apps you allow under Usage access. Turn it on for Llanio Files in the list that opens. Nothing leaves the phone.</string>
     <string name="apps_sizes_grant">Open Usage access</string>
     <string name="apps_show_system">System apps</string>
     <string name="apps_size_parts">app %1$s · data %2$s · cache %3$s</string>
     <string name="apps_info">App info</string>
     <string name="apps_uninstall">Uninstall</string>
     <string name="apps_save_apk">Save APK</string>
-    <string name="apps_saved">Saved to Download/EasyFileExplorer/%1$s</string>
+    <string name="apps_saved">Saved to Download/Llanio Files/%1$s</string>
     <string name="apps_save_failed">Could not save the APK</string>
     <string name="apps_split_title">This app is split into parts</string>
     <string name="apps_split_body">Only the main APK is saved. Installed by itself on another phone it may not work, because the other parts are missing.</string>

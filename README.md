@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/icon.png" width="96" alt="EasyFileExplorer logo">
+<img src="docs/icon.png" width="96" alt="Llanio Files logo">
 
-# EasyFileExplorer
+# Llanio Files
+
+_Formerly EasyFileExplorer: renamed for Google Play, where that name was taken._
 
 **A calm, fast file manager for Android: see what fills your phone, browse internal storage and the microSD card, and clean up with a review step before anything is removed.**
 

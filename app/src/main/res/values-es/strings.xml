@@ -5,7 +5,7 @@
     <string name="nav_clean">Limpiar</string>
     <string name="nav_settings">Ajustes</string>
     <string name="perm_title">Permite el acceso a tus archivos</string>
-    <string name="perm_body">Para explorar, organizar y limpiar el almacenamiento interno y la tarjeta microSD, Easy File Explorer necesita «Acceso a todos los archivos». Nada sale de tu teléfono: la app no tiene permiso de internet.</string>
+    <string name="perm_body">Para explorar, organizar y limpiar el almacenamiento interno y la tarjeta microSD, Llanio Files necesita «Acceso a todos los archivos». Nada sale de tu teléfono: la app no tiene permiso de internet.</string>
     <string name="perm_button">Abrir ajustes</string>
     <string name="perm_footnote">Puedes desactivarlo cuando quieras en los ajustes de Android.</string>
 
@@ -280,14 +280,14 @@
     </plurals>
     <string name="apps_title">Apps</string>
     <string name="apps_sizes_title">Mira cuánto espacio usa cada app</string>
-    <string name="apps_sizes_body">Android solo muestra el tamaño de la app, los datos y la caché a las apps con Acceso al uso. Actívalo para EasyFileExplorer en la lista que se abrirá. Nada sale del teléfono.</string>
+    <string name="apps_sizes_body">Android solo muestra el tamaño de la app, los datos y la caché a las apps con Acceso al uso. Actívalo para Llanio Files en la lista que se abrirá. Nada sale del teléfono.</string>
     <string name="apps_sizes_grant">Abrir Acceso al uso</string>
     <string name="apps_show_system">Apps del sistema</string>
     <string name="apps_size_parts">app %1$s · datos %2$s · caché %3$s</string>
     <string name="apps_info">Información de la app</string>
     <string name="apps_uninstall">Desinstalar</string>
     <string name="apps_save_apk">Guardar APK</string>
-    <string name="apps_saved">Guardado en Download/EasyFileExplorer/%1$s</string>
+    <string name="apps_saved">Guardado en Download/Llanio Files/%1$s</string>
     <string name="apps_save_failed">No se pudo guardar el APK</string>
     <string name="apps_split_title">Esta app está dividida en partes</string>
     <string name="apps_split_body">Solo se guarda el APK principal. Instalado por sí solo en otro teléfono puede no funcionar, porque faltan las otras partes.</string>

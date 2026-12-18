@@ -48,9 +48,9 @@ class AppRepository(private val context: Context) {
 
     fun icon(pkg: String): Drawable? = runCatching { pm.getApplicationIcon(pkg) }.getOrNull()
 
-    /** Copies base.apk to Download/EasyFileExplorer; returns the file written, or null on failure. */
+    /** Copies base.apk to Download/Llanio Files; returns the file written, or null on failure. */
     fun saveApk(app: AppInfo): File? = runCatching {
-        val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "EasyFileExplorer").apply { mkdirs() }
+        val dir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Llanio Files").apply { mkdirs() }
         val out = AppList.target(dir, AppList.exportName(app.label, app.versionName))
         out.takeIf { AppList.copySafely(File(app.apkPath), it) }
     }.getOrNull()

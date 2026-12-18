@@ -1,6 +1,6 @@
 # Privacy
 
-EasyFileExplorer works entirely on your phone.
+Llanio Files works entirely on your phone.
 
 ## What the app can access
 
@@ -10,7 +10,7 @@ EasyFileExplorer works entirely on your phone.
 - **Installed apps (`QUERY_ALL_PACKAGES`)**: to count apps for the cockpit, to list them in the app manager
   and to tell whether an APK file belongs to an app that is already installed (cleaner).
 - **App sizes (`PACKAGE_USAGE_STATS`)**: the app manager shows each app's app, data and cache size. Android
-  answers only after you turn on Usage access for EasyFileExplorer in Settings, and you can turn it off there
+  answers only after you turn on Usage access for Llanio Files in Settings, and you can turn it off there
   at any time. The app reads storage sizes only, not which apps you use or for how long.
 - **Uninstall (`REQUEST_DELETE_PACKAGES`)**: lets the app manager open Android's own uninstall dialog. Nothing
   is removed until you confirm in that dialog.
@@ -41,7 +41,7 @@ All in the app's private storage, removed when you uninstall the app:
 - The last cleaner analysis (paths and sizes of its suggestions), reused for up to 24 hours.
 - A thumbnail cache.
 
-"Save APK" in the app manager copies the app's main APK to `Download/EasyFileExplorer` on internal storage.
+"Save APK" in the app manager copies the app's main APK to `Download/Llanio Files` on internal storage.
 Videos, audio, PDFs and text files you open are read in place; nothing is copied.
 
 Deleted files go to a `.EasyTrash` folder at the root of the same volume, with an `index.json` that records

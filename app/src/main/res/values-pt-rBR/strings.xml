@@ -5,7 +5,7 @@
     <string name="nav_clean">Limpar</string>
     <string name="nav_settings">Ajustes</string>
     <string name="perm_title">Permita o acesso aos seus arquivos</string>
-    <string name="perm_body">Para navegar, organizar e limpar o armazenamento interno e o cartão microSD, o Easy File Explorer precisa do “Acesso a todos os arquivos”. Nada sai do seu celular: o app não tem permissão de internet.</string>
+    <string name="perm_body">Para navegar, organizar e limpar o armazenamento interno e o cartão microSD, o Llanio Files precisa do “Acesso a todos os arquivos”. Nada sai do seu celular: o app não tem permissão de internet.</string>
     <string name="perm_button">Abrir configurações</string>
     <string name="perm_footnote">Você pode desativar quando quiser nas configurações do Android.</string>
 
@@ -280,14 +280,14 @@
     </plurals>
     <string name="apps_title">Apps</string>
     <string name="apps_sizes_title">Veja quanto espaço cada app usa</string>
-    <string name="apps_sizes_body">O Android só mostra o tamanho do app, dos dados e do cache para apps com Acesso ao uso. Ative o EasyFileExplorer na lista que vai abrir. Nada sai do celular.</string>
+    <string name="apps_sizes_body">O Android só mostra o tamanho do app, dos dados e do cache para apps com Acesso ao uso. Ative o Llanio Files na lista que vai abrir. Nada sai do celular.</string>
     <string name="apps_sizes_grant">Abrir Acesso ao uso</string>
     <string name="apps_show_system">Apps do sistema</string>
     <string name="apps_size_parts">app %1$s · dados %2$s · cache %3$s</string>
     <string name="apps_info">Informações do app</string>
     <string name="apps_uninstall">Desinstalar</string>
     <string name="apps_save_apk">Salvar APK</string>
-    <string name="apps_saved">Salvo em Download/EasyFileExplorer/%1$s</string>
+    <string name="apps_saved">Salvo em Download/Llanio Files/%1$s</string>
     <string name="apps_save_failed">Não foi possível salvar o APK</string>
     <string name="apps_split_title">Este app é dividido em partes</string>
     <string name="apps_split_body">Só o APK principal é salvo. Instalado sozinho em outro celular, ele pode não funcionar, porque faltam as outras partes.</string>

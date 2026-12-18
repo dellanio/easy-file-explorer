@@ -5,7 +5,7 @@
     <string name="nav_clean">清理</string>
     <string name="nav_settings">设置</string>
     <string name="perm_title">允许访问您的文件</string>
-    <string name="perm_body">为了浏览、整理和清理内部存储与 microSD 卡，Easy File Explorer 需要“所有文件访问权限”。任何数据都不会离开您的手机：本应用没有联网权限。</string>
+    <string name="perm_body">为了浏览、整理和清理内部存储与 microSD 卡，Llanio Files 需要“所有文件访问权限”。任何数据都不会离开您的手机：本应用没有联网权限。</string>
     <string name="perm_button">打开设置</string>
     <string name="perm_footnote">您可以随时在 Android 设置中关闭此权限。</string>
 
@@ -268,14 +268,14 @@
     </plurals>
     <string name="apps_title">应用</string>
     <string name="apps_sizes_title">查看每个应用占用的空间</string>
-    <string name="apps_sizes_body">只有获得“使用情况访问权限”的应用，Android 才会提供应用、数据和缓存的大小。请在打开的列表中为 EasyFileExplorer 开启。数据不会离开手机。</string>
+    <string name="apps_sizes_body">只有获得“使用情况访问权限”的应用，Android 才会提供应用、数据和缓存的大小。请在打开的列表中为 Llanio Files 开启。数据不会离开手机。</string>
     <string name="apps_sizes_grant">打开使用情况访问权限</string>
     <string name="apps_show_system">系统应用</string>
     <string name="apps_size_parts">应用 %1$s · 数据 %2$s · 缓存 %3$s</string>
     <string name="apps_info">应用信息</string>
     <string name="apps_uninstall">卸载</string>
     <string name="apps_save_apk">保存 APK</string>
-    <string name="apps_saved">已保存到 Download/EasyFileExplorer/%1$s</string>
+    <string name="apps_saved">已保存到 Download/Llanio Files/%1$s</string>
     <string name="apps_save_failed">无法保存 APK</string>
     <string name="apps_split_title">此应用由多个部分组成</string>
     <string name="apps_split_body">只会保存主 APK。在另一台手机上单独安装时可能无法运行，因为缺少其他部分。</string>

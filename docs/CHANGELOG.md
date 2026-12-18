@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0
+
+- The app is now called **Llanio Files**, because the old name was already taken on Google Play. The package
+  name (`com.dellanio.easyfileexplorer`) is unchanged, so this version updates the installed app.
+- "Save APK" now writes to `Download/Llanio Files`.
+
 ## v1.1.1
 
 - Search leaves out other apps' trash and recycle bins (Gallery's `Android/.Trash`, `.trashed-` files,
