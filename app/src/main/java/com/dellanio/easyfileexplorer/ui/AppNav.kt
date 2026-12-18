@@ -1,5 +1,8 @@
 package com.dellanio.easyfileexplorer.ui
 
+import com.dellanio.easyfileexplorer.data.clean.WaType
+import com.dellanio.easyfileexplorer.ui.whatsapp.WhatsAppReviewScreen
+import com.dellanio.easyfileexplorer.ui.whatsapp.WhatsAppScreen
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -105,16 +108,23 @@ fun AppNav(nav: NavHostController = rememberNavController()) {
                     onClose = { nav.popBackStack() })
             }
             composable(TopDestination.CLEAN.route) {
-                CleanScreen(onOpenGroup = { g -> nav.navigate("clean/${g.name}") }, onOpenTrash = { nav.navigate("trash") })
+                CleanScreen(onOpenGroup = { g -> nav.navigate("clean/${g.name}") }, onOpenTrash = { nav.navigate("trash") }, onOpenWhatsApp = { nav.navigate("whatsapp") })
             }
             composable("clean/{group}") { entry ->
                 val parent = remember(entry) { nav.getBackStackEntry(TopDestination.CLEAN.route) }
                 GroupReviewScreen(CleanGroup.valueOf(entry.arguments!!.getString("group")!!), onClose = { nav.popBackStack() }, vm = viewModel(parent))
             }
             composable("trash") { TrashScreen(onClose = { nav.popBackStack() }) }
+            composable("whatsapp") { entry ->
+                WhatsAppScreen(onOpenType = { t -> nav.navigate("whatsapp/${t.name}") }, onClose = { nav.popBackStack() }, vm = viewModel(entry))
+            }
+            composable("whatsapp/{type}") { entry ->
+                val parent = remember(entry) { nav.getBackStackEntry("whatsapp") }
+                WhatsAppReviewScreen(WaType.valueOf(entry.arguments!!.getString("type")!!), onClose = { nav.popBackStack() }, vm = viewModel(parent))
+            }
             composable(TopDestination.SETTINGS.route) { SettingsScreen() }
             composable(TopDestination.FIND.route) {
-                FindScreen(onOpenFolder = { path -> nav.navigateTop("files?path=${Uri.encode(path)}") })
+                FindScreen(onOpenFolder = { path -> nav.navigateTop("files?path=${Uri.encode(path)}") }, onOpenWhatsApp = { nav.navigate("whatsapp") })
             }
             composable("live") {
                 LiveScreen(

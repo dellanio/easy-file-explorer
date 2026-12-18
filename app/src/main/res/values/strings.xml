@@ -253,4 +253,24 @@
     <string name="filter_month">Last 30 days</string>
     <string name="filter_year">Last year</string>
     <string name="filter_clear">Clear filters</string>
+    <string name="wa_title">WhatsApp</string>
+    <string name="wa_body">Photos, videos and audio received and sent, by type.</string>
+    <string name="wa_scanning">Reading WhatsApp folders…</string>
+    <string name="wa_none">No WhatsApp media on this phone.</string>
+    <string name="wa_total">WhatsApp media</string>
+    <string name="wa_images">Photos</string>
+    <string name="wa_videos">Videos</string>
+    <string name="wa_audio">Audio</string>
+    <string name="wa_voice">Voice messages</string>
+    <string name="wa_documents">Documents</string>
+    <string name="wa_stickers">Stickers</string>
+    <string name="wa_gifs">GIFs</string>
+    <string name="wa_age_all">All</string>
+    <string name="wa_age_3m">3+ months</string>
+    <string name="wa_age_6m">6+ months</string>
+    <string name="wa_age_1y">1+ year</string>
+    <plurals name="wa_trashed">
+        <item quantity="one">%d file moved to the trash</item>
+        <item quantity="other">%d files moved to the trash</item>
+    </plurals>
 </resources>

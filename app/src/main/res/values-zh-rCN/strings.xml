@@ -247,4 +247,23 @@
     <string name="filter_month">最近 30 天</string>
     <string name="filter_year">最近一年</string>
     <string name="filter_clear">清除筛选</string>
+    <string name="wa_title">WhatsApp</string>
+    <string name="wa_body">按类型查看收到和发送的照片、视频和音频。</string>
+    <string name="wa_scanning">正在读取 WhatsApp 文件夹…</string>
+    <string name="wa_none">此手机上没有 WhatsApp 媒体。</string>
+    <string name="wa_total">WhatsApp 媒体</string>
+    <string name="wa_images">照片</string>
+    <string name="wa_videos">视频</string>
+    <string name="wa_audio">音频</string>
+    <string name="wa_voice">语音消息</string>
+    <string name="wa_documents">文档</string>
+    <string name="wa_stickers">贴纸</string>
+    <string name="wa_gifs">GIF</string>
+    <string name="wa_age_all">全部</string>
+    <string name="wa_age_3m">3 个月以上</string>
+    <string name="wa_age_6m">6 个月以上</string>
+    <string name="wa_age_1y">1 年以上</string>
+    <plurals name="wa_trashed">
+        <item quantity="other">已将 %d 个文件移到回收站</item>
+    </plurals>
 </resources>

@@ -63,7 +63,7 @@ fun CleanGroup.body(): Int = when (this) {
 }
 
 @Composable
-fun CleanScreen(onOpenGroup: (CleanGroup) -> Unit, onOpenTrash: () -> Unit, vm: CleanViewModel = viewModel()) {
+fun CleanScreen(onOpenGroup: (CleanGroup) -> Unit, onOpenTrash: () -> Unit, onOpenWhatsApp: () -> Unit, vm: CleanViewModel = viewModel()) {
     val s by vm.state.collectAsState()
     val trash by vm.trash.collectAsState()
     val context = LocalContext.current
@@ -110,6 +110,17 @@ fun CleanScreen(onOpenGroup: (CleanGroup) -> Unit, onOpenTrash: () -> Unit, vm: 
                         Text(formatSize(selectable.sumOf { it.size }), style = MaterialTheme.typography.titleMedium)
                         Text(pluralStringResource(R.plurals.items_count, selectable.size, selectable.size), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                }
+            }
+        }
+        item {
+            SectionCard(Modifier.fillMaxWidth(), onClick = onOpenWhatsApp) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.wa_title), style = MaterialTheme.typography.titleMedium)
+                        Text(stringResource(R.string.wa_body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, null)
                 }
             }
         }

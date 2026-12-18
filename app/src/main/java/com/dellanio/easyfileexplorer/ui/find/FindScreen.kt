@@ -101,7 +101,7 @@ private fun PlaceKind.icon(): ImageVector = when (this) {
 }
 
 @Composable
-fun FindScreen(onOpenFolder: (String) -> Unit, vm: FindViewModel = viewModel()) {
+fun FindScreen(onOpenFolder: (String) -> Unit, onOpenWhatsApp: () -> Unit, vm: FindViewModel = viewModel()) {
     val places by vm.places.collectAsState()
     val recent by vm.recent.collectAsState()
     val query by vm.query.collectAsState()
@@ -144,7 +144,7 @@ fun FindScreen(onOpenFolder: (String) -> Unit, vm: FindViewModel = viewModel()) 
         item { Text(stringResource(R.string.find_places), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp)) }
         val ps = places
         if (ps != null && ps.isEmpty()) item { Text(stringResource(R.string.find_places_none), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-        if (ps != null) items(ps, key = { "p" + it.place.folder.path }) { p -> PlaceRow(p, onClick = { onOpenFolder(p.place.folder.path) }) }
+        if (ps != null) items(ps, key = { "p" + it.place.folder.path }) { p -> PlaceRow(p, onClick = { if (p.place.kind == PlaceKind.WHATSAPP || p.place.kind == PlaceKind.WHATSAPP_BUSINESS) onOpenWhatsApp() else onOpenFolder(p.place.folder.path) }) }
 
         if (recent.isNotEmpty()) {
             item { Text(stringResource(R.string.find_recent), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp)) }

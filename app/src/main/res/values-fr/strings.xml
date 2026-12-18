@@ -257,4 +257,25 @@
     <string name="filter_month">30 derniers jours</string>
     <string name="filter_year">Dernière année</string>
     <string name="filter_clear">Effacer les filtres</string>
+    <string name="wa_title">WhatsApp</string>
+    <string name="wa_body">Photos, vidéos et audios reçus et envoyés, par type.</string>
+    <string name="wa_scanning">Lecture des dossiers WhatsApp…</string>
+    <string name="wa_none">Aucun média WhatsApp sur ce téléphone.</string>
+    <string name="wa_total">Médias WhatsApp</string>
+    <string name="wa_images">Photos</string>
+    <string name="wa_videos">Vidéos</string>
+    <string name="wa_audio">Audios</string>
+    <string name="wa_voice">Messages vocaux</string>
+    <string name="wa_documents">Documents</string>
+    <string name="wa_stickers">Autocollants</string>
+    <string name="wa_gifs">GIF</string>
+    <string name="wa_age_all">Tous</string>
+    <string name="wa_age_3m">+3 mois</string>
+    <string name="wa_age_6m">+6 mois</string>
+    <string name="wa_age_1y">+1 an</string>
+    <plurals name="wa_trashed">
+        <item quantity="one">%d fichier placé dans la corbeille</item>
+        <item quantity="many">%d fichiers placés dans la corbeille</item>
+        <item quantity="other">%d fichiers placés dans la corbeille</item>
+    </plurals>
 </resources>
