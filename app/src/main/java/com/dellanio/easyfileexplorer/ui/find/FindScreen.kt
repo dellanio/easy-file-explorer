@@ -28,6 +28,7 @@ import androidx.compose.material.icons.rounded.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -46,6 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dellanio.easyfileexplorer.R
+import com.dellanio.easyfileexplorer.ui.components.itemsLabel
 import com.dellanio.easyfileexplorer.data.find.IndexedFile
 import com.dellanio.easyfileexplorer.data.find.PlaceInfo
 import com.dellanio.easyfileexplorer.data.find.PlaceKind
@@ -143,7 +145,9 @@ private fun PlaceRow(p: PlaceInfo, onClick: () -> Unit) {
                     maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(pluralStringResource(R.plurals.items_count, p.files, p.files), style = MaterialTheme.typography.labelLarge)
+                val n = p.files
+                if (n == null) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                else Text(itemsLabel(n), style = MaterialTheme.typography.labelLarge)
                 if (p.newest > 0) Text(DateUtils.getRelativeTimeSpanString(p.newest).toString(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

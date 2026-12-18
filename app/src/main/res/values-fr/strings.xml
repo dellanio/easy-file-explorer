@@ -100,6 +100,7 @@
         <item quantity="many">%d sélectionnés</item>
         <item quantity="other">%d sélectionnés</item>
     </plurals>
+    <string name="items_none">Aucun élément</string>
     <plurals name="items_count">
         <item quantity="one">%d élément</item>
         <item quantity="many">%d éléments</item>
@@ -113,7 +114,7 @@
 
     <!-- Files -->
     <string name="cockpit_of_total">sur %s</string>
-    <string name="cockpit_ram">Mémoire</string>
+    <string name="cockpit_ram">Mémoire vive</string>
     <string name="cockpit_ram_value">%1$s sur %2$s</string>
     <string name="cockpit_battery">Batterie</string>
     <string name="cockpit_charging">En charge</string>

@@ -98,6 +98,7 @@
     <plurals name="selected_count">
         <item quantity="other">已选择 %d 项</item>
     </plurals>
+    <string name="items_none">没有项目</string>
     <plurals name="items_count">
         <item quantity="other">%d 项</item>
     </plurals>
@@ -107,7 +108,7 @@
 
     <!-- Files -->
     <string name="cockpit_of_total">共 %s</string>
-    <string name="cockpit_ram">内存</string>
+    <string name="cockpit_ram">运行内存</string>
     <string name="cockpit_ram_value">%1$s / %2$s</string>
     <string name="cockpit_battery">电池</string>
     <string name="cockpit_charging">正在充电</string>

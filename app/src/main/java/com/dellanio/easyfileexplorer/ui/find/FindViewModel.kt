@@ -9,6 +9,8 @@ import com.dellanio.easyfileexplorer.data.find.IndexedFile
 import com.dellanio.easyfileexplorer.data.find.MediaQueries
 import com.dellanio.easyfileexplorer.data.find.NameIndex
 import com.dellanio.easyfileexplorer.data.find.PlaceInfo
+import com.dellanio.easyfileexplorer.data.find.uncounted
+import com.dellanio.easyfileexplorer.data.find.withCounted
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -63,8 +65,11 @@ class FindViewModel(app: Application) : AndroidViewModel(app) {
         val vols = easy.volumes.volumes.value
         val internal = vols.firstOrNull { !it.removable }?.root ?: return@launch
         withContext(Dispatchers.IO) {
+            // Show the places at once; counting a big WhatsApp folder takes seconds, so each count fills in when ready.
+            val found = DownloadPlaces.existing(internal, vols.filter { it.removable }.map { it.root })
+            _places.value = found.uncounted()
             _recent.value = MediaQueries.recent(getApplication())
-            _places.value = DownloadPlaces.existing(internal, vols.filter { it.removable }.map { it.root }).map(MediaQueries::placeInfo)
+            found.forEach { p -> val info = MediaQueries.placeInfo(p); _places.value = _places.value.orEmpty().withCounted(info) }
         }
     }
 }

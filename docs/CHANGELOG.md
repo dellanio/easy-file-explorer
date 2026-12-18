@@ -2,10 +2,11 @@
 
 ## v1.0.0 — first release
 
+- 3D folder app icon, also shown as the logo on the first screen.
 - Cockpit with the EasyFileExplorer logo, a ruler dial per storage volume, memory, apps and space by category.
 - Files opens on two big blocks, Internal and External.
 - Live mode: photos and videos as bubbles with endless scrolling.
-- Search tab: where downloads land, recently added files, and search by name across the disk as you type.
+- Search tab: where downloads land (listed at once, counted in the background), recently added files, and search by name across the disk as you type.
 - File browser for internal storage, microSD and USB drives: list and grid, breadcrumb, quick access,
   favorites, sort, hidden files, search, multi-select.
 - Copy, move, rename, new folder, share, ZIP and unzip, properties; long operations in the background

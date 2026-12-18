@@ -10,7 +10,14 @@ enum class VolumeFilter { ALL, INTERNAL, EXTERNAL }
 
 data class MediaEntry(val path: String, val isVideo: Boolean, val modified: Long)
 
-data class PlaceInfo(val place: Place, val files: Int, val newest: Long)
+/** A download place and how many files it holds; [files] is null while they are still being counted. */
+data class PlaceInfo(val place: Place, val files: Int?, val newest: Long)
+
+/** The places to show at once, before their files are counted. */
+fun List<Place>.uncounted(): List<PlaceInfo> = map { PlaceInfo(it, null, 0L) }
+
+/** Puts a finished count in its place's row, keeping the order of the list. */
+fun List<PlaceInfo>.withCounted(info: PlaceInfo): List<PlaceInfo> = map { if (it.place.folder == info.place.folder) info else it }
 
 /**
  * Reads from MediaStore, Android's index of every file on shared storage (all volumes): photos and

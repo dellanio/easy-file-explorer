@@ -44,13 +44,13 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.dellanio.easyfileexplorer.R
+import com.dellanio.easyfileexplorer.ui.components.itemsLabel
 import com.dellanio.easyfileexplorer.data.fs.Category
 import com.dellanio.easyfileexplorer.data.fs.FileItem
 import com.dellanio.easyfileexplorer.util.formatSize
 import java.io.File
 import java.text.DateFormat
 import java.util.Date
-import androidx.compose.ui.res.pluralStringResource
 
 fun Category.icon(): ImageVector = when (this) {
     Category.FOLDER -> Icons.Rounded.Folder
@@ -86,7 +86,7 @@ fun itemSubtitle(item: FileItem): String {
     val date = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(item.modified))
     return if (item.isDir) {
         val n = item.childCount
-        if (n == null) date else pluralStringResource(R.plurals.items_count, n, n) + " · " + date
+        if (n == null) date else itemsLabel(n) + " · " + date
     } else formatSize(item.size) + " · " + date
 }
 

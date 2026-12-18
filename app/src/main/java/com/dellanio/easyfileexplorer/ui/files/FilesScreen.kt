@@ -59,6 +59,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -247,7 +248,7 @@ private fun TopBar(
                         IconButton(onClick = { vm.back() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back)) }
                         Text(
                             if (volume != null && dir.absolutePath == volume.root.absolutePath) volume.label else dir.name,
-                            style = MaterialTheme.typography.headlineSmall, maxLines = 1, modifier = Modifier.weight(1f),
+                            style = MaterialTheme.typography.headlineSmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
                         )
                         IconButton(onClick = vm::openSearch) { Icon(Icons.Rounded.Search, stringResource(R.string.action_search)) }
                         IconButton(onClick = { vm.setGrid(!settings.gridView) }) {
