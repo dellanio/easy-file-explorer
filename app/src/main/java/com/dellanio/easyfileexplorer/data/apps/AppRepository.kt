@@ -23,8 +23,8 @@ class AppRepository(private val context: Context) {
         return ops.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), context.packageName) == AppOpsManager.MODE_ALLOWED
     }
 
-    fun load(): List<AppInfo> {
-        val withSizes = hasUsageAccess()
+    /** Installed apps; with [withSizes] (and usage access) each app's storage sizes too, which is slower. */
+    fun load(withSizes: Boolean = hasUsageAccess()): List<AppInfo> {
         val stats = context.getSystemService(StorageStatsManager::class.java)
         return PackageCompat.installedApps(pm).mapNotNull { ai ->
             runCatching {

@@ -164,6 +164,7 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
         Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
         Switch(checked, onCheckedChange = null, colors = SwitchDefaults.colors(
             checkedTrackColor = EasyTheme.colors.accent, checkedThumbColor = MaterialTheme.colorScheme.surface,
+            uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant, uncheckedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant,
         ))
     }
 }

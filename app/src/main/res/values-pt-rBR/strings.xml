@@ -299,4 +299,5 @@
     <string name="action_open_with">Abrir com</string>
     <string name="viewer_pdf_page">Página %1$d de %2$d</string>
     <string name="viewer_text_cut">Só o primeiro 1 MB aparece aqui. Use Abrir com para ver o resto.</string>
+    <string name="apps_loading">Carregando apps…</string>
 </resources>

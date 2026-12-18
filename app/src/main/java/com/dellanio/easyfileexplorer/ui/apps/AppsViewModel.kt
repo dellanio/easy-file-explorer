@@ -31,9 +31,14 @@ class AppsViewModel(app: Application) : AndroidViewModel(app) {
     /** Reloads on every return to the screen: an uninstall or a new usage grant changes the list. */
     fun refresh() = viewModelScope.launch {
         val access = repo.hasUsageAccess()
-        if (_state.value.all.isEmpty()) _state.value = _state.value.copy(loading = true)
-        val apps = withContext(Dispatchers.IO) { repo.load() }
-        _state.value = _state.value.copy(loading = false, all = apps, usageAccess = access)
+        // The list without sizes comes in a moment; sizes, which take seconds, follow.
+        _state.value = _state.value.copy(loading = true, usageAccess = access)
+        if (_state.value.all.isEmpty()) {
+            val quick = withContext(Dispatchers.IO) { repo.load(withSizes = false) }
+            _state.value = _state.value.copy(all = quick, loading = access)
+        }
+        val apps = if (access) withContext(Dispatchers.IO) { repo.load(withSizes = true) } else _state.value.all
+        _state.value = _state.value.copy(loading = false, all = apps)
     }
 
     fun setShowSystem(show: Boolean) { _state.value = _state.value.copy(showSystem = show) }

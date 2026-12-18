@@ -73,7 +73,7 @@ enum class TopDestination(val route: String, @StringRes val label: Int, val icon
 fun AppNav(nav: NavHostController = rememberNavController()) {
     val backStack by nav.currentBackStackEntryAsState()
     val current = backStack?.destination
-    val inViewer = current?.route?.let { it.startsWith("viewer") || it == "live" } == true
+    val inViewer = current?.route?.let { it.startsWith("viewer") || it.startsWith("open") || it == "live" } == true
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = if (inViewer) WindowInsets(0) else ScaffoldDefaults.contentWindowInsets,

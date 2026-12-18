@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -120,7 +121,7 @@ fun MediaViewerScreen(path: String, onClose: () -> Unit) {
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(
             factory = { PlayerView(it).apply { this.player = player; setShowNextButton(false); setShowPreviousButton(false); controllerShowTimeoutMs = 2500 } },
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().navigationBarsPadding(),
         )
         ViewerBar(file, onClose, dark = true)
     }
@@ -141,7 +142,7 @@ fun PdfViewerScreen(path: String, onClose: () -> Unit) {
         value = r
         awaitDispose { r.getOrNull()?.close() }
     }
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).navigationBarsPadding()) {
         ViewerBar(file, onClose, dark = false)
         val result = doc
         val d = result?.getOrNull()
@@ -209,7 +210,7 @@ fun TextViewerScreen(path: String, onClose: () -> Unit) {
         value = withContext(Dispatchers.IO) { runCatching { TextPreview.read(file) }.getOrDefault(TextPreview("", false)) }
     }
     val mono = file.extension.lowercase() in setOf("json", "log", "csv", "xml")
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).navigationBarsPadding()) {
         ViewerBar(file, onClose, dark = false)
         val p = preview ?: return@Column Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         val chunks = remember(p) { TextPreview.chunks(p.text) }

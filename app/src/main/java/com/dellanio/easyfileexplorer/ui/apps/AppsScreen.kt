@@ -34,6 +34,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -90,6 +93,7 @@ fun AppsScreen(onClose: () -> Unit, vm: AppsViewModel = viewModel()) {
         if (!s.usageAccess) item {
             SectionCard(Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.apps_sizes_title), style = MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(4.dp))
                 Text(stringResource(R.string.apps_sizes_body), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(12.dp))
                 Button(onClick = { runCatching { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) } }) {
@@ -98,11 +102,14 @@ fun AppsScreen(onClose: () -> Unit, vm: AppsViewModel = viewModel()) {
             }
         }
         item {
-            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { vm.setShowSystem(!s.showSystem) }, verticalAlignment = Alignment.CenterVertically) {
-                Text(pluralStringResource(R.plurals.apps_count, s.shown.size, s.shown.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(s.showSystem, role = Role.Switch, onValueChange = vm::setShowSystem), verticalAlignment = Alignment.CenterVertically) {
+                Text(if (s.all.isEmpty()) stringResource(R.string.apps_loading) else pluralStringResource(R.plurals.apps_count, s.shown.size, s.shown.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 Text(stringResource(R.string.apps_show_system), style = MaterialTheme.typography.bodyMedium)
                 Spacer(Modifier.size(8.dp))
-                Switch(checked = s.showSystem, onCheckedChange = vm::setShowSystem)
+                Switch(checked = s.showSystem, onCheckedChange = null, colors = SwitchDefaults.colors(
+                    checkedTrackColor = EasyTheme.colors.accent, checkedThumbColor = MaterialTheme.colorScheme.surface,
+                    uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant, uncheckedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                ))
             }
             if (s.loading) LinearProgressIndicator(Modifier.fillMaxWidth(), color = EasyTheme.colors.accent, trackColor = EasyTheme.colors.track)
         }

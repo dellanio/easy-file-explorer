@@ -299,4 +299,5 @@
     <string name="action_open_with">Ouvrir avec</string>
     <string name="viewer_pdf_page">Page %1$d sur %2$d</string>
     <string name="viewer_text_cut">Seul le premier Mo est affiché. Utilisez Ouvrir avec pour voir la suite.</string>
+    <string name="apps_loading">Chargement des applis…</string>
 </resources>

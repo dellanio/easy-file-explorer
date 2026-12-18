@@ -161,7 +161,7 @@ fun WhatsAppReviewScreen(type: WaType, onClose: () -> Unit, vm: WhatsAppViewMode
                         FileThumb(item, 44.dp)
                         Column(Modifier.weight(1f)) {
                             Text(f.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-                            Text(humanPath(f.parent.orEmpty()) + " · " + android.text.format.DateUtils.getRelativeTimeSpanString(w.modified),
+                            Text(android.text.format.DateUtils.getRelativeTimeSpanString(w.modified).toString() + " · " + humanPath(f.parent.orEmpty()),
                                 style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                         Text(formatSize(w.size), style = MaterialTheme.typography.labelLarge)

@@ -285,4 +285,5 @@
     <string name="action_open_with">打开方式</string>
     <string name="viewer_pdf_page">第 %1$d 页，共 %2$d 页</string>
     <string name="viewer_text_cut">仅显示前 1 MB。使用“打开方式”查看其余内容。</string>
+    <string name="apps_loading">正在加载应用…</string>
 </resources>
