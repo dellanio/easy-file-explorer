@@ -1,5 +1,6 @@
 package com.dellanio.easyfileexplorer.ui
 
+import com.dellanio.easyfileexplorer.ui.apps.AppsScreen
 import com.dellanio.easyfileexplorer.data.clean.WaType
 import com.dellanio.easyfileexplorer.ui.whatsapp.WhatsAppReviewScreen
 import com.dellanio.easyfileexplorer.ui.whatsapp.WhatsAppScreen
@@ -93,8 +94,10 @@ fun AppNav(nav: NavHostController = rememberNavController()) {
                 CockpitScreen(
                     onOpenUsage = { v -> nav.navigate("usage?volume=${Uri.encode(v.id)}") },
                     onOpenClean = { nav.navigateTop(TopDestination.CLEAN.route) },
+                    onOpenApps = { nav.navigate("apps") },
                 )
             }
+            composable("apps") { AppsScreen(onClose = { nav.popBackStack() }) }
             composable(
                 "usage?volume={volume}&path={path}",
                 arguments = listOf(

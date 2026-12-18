@@ -273,4 +273,21 @@
         <item quantity="one">%d file moved to the trash</item>
         <item quantity="other">%d files moved to the trash</item>
     </plurals>
+    <string name="apps_title">Apps</string>
+    <string name="apps_sizes_title">See how much space each app uses</string>
+    <string name="apps_sizes_body">Android shares app, data and cache sizes only with apps you allow under Usage access. Turn it on for EasyFileExplorer in the list that opens. Nothing leaves the phone.</string>
+    <string name="apps_sizes_grant">Open Usage access</string>
+    <string name="apps_show_system">System apps</string>
+    <string name="apps_size_parts">app %1$s · data %2$s · cache %3$s</string>
+    <string name="apps_info">App info</string>
+    <string name="apps_uninstall">Uninstall</string>
+    <string name="apps_save_apk">Save APK</string>
+    <string name="apps_saved">Saved to Download/EasyFileExplorer/%1$s</string>
+    <string name="apps_save_failed">Could not save the APK</string>
+    <string name="apps_split_title">This app is split into parts</string>
+    <string name="apps_split_body">Only the main APK is saved. Installed by itself on another phone it may not work, because the other parts are missing.</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
 </resources>

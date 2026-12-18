@@ -55,7 +55,7 @@ fun Category.label(): Int = when (this) {
 }
 
 @Composable
-fun CockpitScreen(onOpenUsage: (Volume) -> Unit, onOpenClean: () -> Unit, vm: CockpitViewModel = viewModel()) {
+fun CockpitScreen(onOpenUsage: (Volume) -> Unit, onOpenClean: () -> Unit, onOpenApps: () -> Unit, vm: CockpitViewModel = viewModel()) {
     val volumes by vm.volumes.collectAsState()
     val selectedId by vm.selected.collectAsState()
     val device by vm.device.collectAsState()
@@ -125,7 +125,7 @@ fun CockpitScreen(onOpenUsage: (Volume) -> Unit, onOpenClean: () -> Unit, vm: Co
 
         device?.let { d ->
             item {
-                SectionCard(Modifier.fillMaxWidth()) {
+                SectionCard(Modifier.fillMaxWidth(), onClick = onOpenApps) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.cockpit_apps), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)

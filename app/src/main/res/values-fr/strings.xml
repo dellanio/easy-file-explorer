@@ -278,4 +278,22 @@
         <item quantity="many">%d fichiers placés dans la corbeille</item>
         <item quantity="other">%d fichiers placés dans la corbeille</item>
     </plurals>
+    <string name="apps_title">Applis</string>
+    <string name="apps_sizes_title">Voyez la place prise par chaque appli</string>
+    <string name="apps_sizes_body">Android ne donne la taille de l’appli, des données et du cache qu’aux applis autorisées dans Accès aux données d’utilisation. Activez-le pour EasyFileExplorer dans la liste qui va s’ouvrir. Rien ne quitte le téléphone.</string>
+    <string name="apps_sizes_grant">Ouvrir l’accès aux données d’utilisation</string>
+    <string name="apps_show_system">Applis système</string>
+    <string name="apps_size_parts">appli %1$s · données %2$s · cache %3$s</string>
+    <string name="apps_info">Infos sur l’appli</string>
+    <string name="apps_uninstall">Désinstaller</string>
+    <string name="apps_save_apk">Enregistrer l’APK</string>
+    <string name="apps_saved">Enregistré dans Download/EasyFileExplorer/%1$s</string>
+    <string name="apps_save_failed">Impossible d’enregistrer l’APK</string>
+    <string name="apps_split_title">Cette appli est divisée en plusieurs parties</string>
+    <string name="apps_split_body">Seul l’APK principal est enregistré. Installé seul sur un autre téléphone, il peut ne pas fonctionner, car les autres parties manquent.</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d appli</item>
+        <item quantity="many">%d applis</item>
+        <item quantity="other">%d applis</item>
+    </plurals>
 </resources>

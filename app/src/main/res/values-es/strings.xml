@@ -278,4 +278,22 @@
         <item quantity="many">%d archivos movidos a la papelera</item>
         <item quantity="other">%d archivos movidos a la papelera</item>
     </plurals>
+    <string name="apps_title">Apps</string>
+    <string name="apps_sizes_title">Mira cuánto espacio usa cada app</string>
+    <string name="apps_sizes_body">Android solo muestra el tamaño de la app, los datos y la caché a las apps con Acceso al uso. Actívalo para EasyFileExplorer en la lista que se abrirá. Nada sale del teléfono.</string>
+    <string name="apps_sizes_grant">Abrir Acceso al uso</string>
+    <string name="apps_show_system">Apps del sistema</string>
+    <string name="apps_size_parts">app %1$s · datos %2$s · caché %3$s</string>
+    <string name="apps_info">Información de la app</string>
+    <string name="apps_uninstall">Desinstalar</string>
+    <string name="apps_save_apk">Guardar APK</string>
+    <string name="apps_saved">Guardado en Download/EasyFileExplorer/%1$s</string>
+    <string name="apps_save_failed">No se pudo guardar el APK</string>
+    <string name="apps_split_title">Esta app está dividida en partes</string>
+    <string name="apps_split_body">Solo se guarda el APK principal. Instalado por sí solo en otro teléfono puede no funcionar, porque faltan las otras partes.</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app</item>
+        <item quantity="many">%d apps</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
 </resources>
