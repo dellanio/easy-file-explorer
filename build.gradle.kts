@@ -5,7 +5,7 @@ buildscript {
     configurations.classpath {
         resolutionStrategy.activateDependencyLocking()
         resolutionStrategy.force(
-            "com.google.guava:guava:33.8.0-jre",
+            "com.google.guava:guava:33.8.0-android",
             "org.apache.commons:commons-lang3:3.22.0",
             "org.bouncycastle:bcprov-jdk18on:1.87",
             "org.bouncycastle:bcpkix-jdk18on:1.87",
