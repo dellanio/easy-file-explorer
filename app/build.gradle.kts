@@ -100,7 +100,7 @@ dependencies {
 // Guava 33.4.0, commons-lang3 3.16.0, httpclient 4.5.6, BouncyCastle 1.80. Use fixed releases.
 configurations.matching { it.name == "androidLintTool" }.configureEach {
     resolutionStrategy.force(
-        "com.google.guava:guava:33.8.0-jre",
+        "com.google.guava:guava:33.8.0-android",
         "org.apache.commons:commons-lang3:3.22.0",
         "org.apache.httpcomponents:httpclient:4.5.14",
         "org.bouncycastle:bcprov-jdk18on:1.87",
