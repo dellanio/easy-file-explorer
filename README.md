@@ -107,6 +107,18 @@ it. No analytics, no ads, no accounts. Shared files go through a non-exported `F
 one-time read grants, and ZIP extraction refuses entries that would escape the target folder.
 Details in [docs/PRIVACY.md](docs/PRIVACY.md).
 
+## iOS
+
+A SwiftUI version lives in [`ios/`](ios/). It reproduces the cockpit, folder browsing, viewers, search, cleaner and trash inside the iOS sandbox. Details and limits: [ios/README.md](ios/README.md).
+
+```bash
+cd ios
+xcodebuild -project LlanioFiles.xcodeproj -scheme LlanioFiles \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' build
+```
+
+Open `ios/LlanioFiles.xcodeproj` in Xcode to run on a simulator or device.
+
 ## Build and test
 
 Requirements: JDK 21 and the Android SDK (platform 37.1, build-tools 37.0.0).

@@ -29,6 +29,12 @@ release/
 *.hprof
 .superpowers/
 
+# --- Xcode / iOS ---
+ios/**/xcuserdata/
+ios/**/DerivedData/
+ios/**/*.xcuserstate
+ios/.build/
+
 # --- IDE and OS ---
 .idea/
 .vscode/
